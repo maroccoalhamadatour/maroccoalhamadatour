@@ -369,6 +369,11 @@ background-image:url("../images/Jeep-Transfer.webp");
 background-position:center;
 }
 
+.photo-culture-jeep{
+background-image:url("../images/neu_jeep_weiß.jpg");
+background-position:center;
+}
+
 .photo-taxi-transfer{
 background-image:url("../images/Taxi-transfe.png");
 background-position:center;
