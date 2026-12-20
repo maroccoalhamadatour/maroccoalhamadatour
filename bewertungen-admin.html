@@ -5,12 +5,12 @@
 <title>Bewertungen verwalten | Morocco Al Hamada Tour</title>
 <style>
 *{box-sizing:border-box}body{margin:0;padding:32px 18px;background:#f8f5ee;color:#17251f;font:15px Arial,sans-serif}
-main{max-width:900px;margin:auto}h1{font-family:Georgia,serif}form,.review{background:white;border:1px solid #ddd5c8;padding:22px;margin:18px 0}
+main{max-width:900px;margin:auto}.brand{margin:0 0 8px;color:#a77b32;font-size:12px;font-weight:bold;letter-spacing:2px}h1{font-family:Georgia,serif}form,.review{background:white;border:1px solid #ddd5c8;padding:22px;margin:18px 0}
 input{padding:12px;width:min(100%,520px);border:1px solid #bbb}button{padding:11px 16px;border:0;background:#253b30;color:white;cursor:pointer;margin:8px 8px 0 0}button.reject{background:#8c3832}button:disabled{opacity:.5}
 .review p{line-height:1.6;white-space:pre-wrap}.muted{color:#777}.status{margin:12px 0}
 </style></head>
 <body><main>
-<h1>Bewertungen verwalten</h1>
+<p class="brand">MOROCCO AL HAMADA TOUR</p>\n<h1>Bewertungen verwalten</h1>
 <p>Neue Bewertungen prüfen und freigeben. Der Zugangsschlüssel wird nur in dieser Browser-Sitzung gespeichert.</p>
 <form id="login"><label>Admin-Schlüssel<br><input id="token" type="password" autocomplete="current-password" required></label><br><button>Anmelden / aktualisieren</button><button type="button" id="logout" hidden>Abmelden</button></form>
 <p id="status" class="status" role="status"></p><section id="items"></section>
@@ -18,8 +18,8 @@ input{padding:12px;width:min(100%,520px);border:1px solid #bbb}button{padding:11
 <script>
 const API="https://casalivr.uber.space/goldendeserttours-api";
 const form=document.getElementById("login"),tokenInput=document.getElementById("token"),statusBox=document.getElementById("status"),items=document.getElementById("items"),logoutButton=document.getElementById("logout");
-tokenInput.value=sessionStorage.getItem("gdt_review_admin_token")||"";
-function auth(){return {Authorization:"Bearer "+sessionStorage.getItem("gdt_review_admin_token")};}
+tokenInput.value=sessionStorage.getItem("mah_review_admin_token")||"";
+function auth(){return {Authorization:"Bearer "+sessionStorage.getItem("mah_review_admin_token")};}
 async function load(){
  statusBox.textContent="Lade Bewertungen …";items.replaceChildren();
  try{
@@ -65,7 +65,7 @@ async function deleteReview(id,card){
   await load();
  }catch(error){statusBox.textContent=error.message;}
 }
-form.addEventListener("submit",event=>{event.preventDefault();sessionStorage.setItem("gdt_review_admin_token",tokenInput.value.trim());load();});
-logoutButton.addEventListener("click",()=>{sessionStorage.removeItem("gdt_review_admin_token");tokenInput.value="";items.replaceChildren();logoutButton.hidden=true;statusBox.textContent="Du bist abgemeldet.";});
+form.addEventListener("submit",event=>{event.preventDefault();sessionStorage.setItem("mah_review_admin_token",tokenInput.value.trim());load();});
+logoutButton.addEventListener("click",()=>{sessionStorage.removeItem("mah_review_admin_token");tokenInput.value="";items.replaceChildren();logoutButton.hidden=true;statusBox.textContent="Du bist abgemeldet.";});
 if(tokenInput.value)load();
 </script></body></html>
