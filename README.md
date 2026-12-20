@@ -1,4 +1,4 @@
-# Golden Desert Tours
+# Morocco Al Hamada Tour
 
 Website für Touren und Reiseerlebnisse in Marokko: Sahara-Ausflüge, Kamelritte, Übernachtungen im Wüstencamp und Flughafentransfers.
 
@@ -82,7 +82,7 @@ Python 3.10 oder neuer wird empfohlen.
    ```dotenv
    BREVO_API_KEY=dein_brevo_api_schluessel
    BREVO_SENDER_EMAIL=deine_verifizierte_absenderadresse@example.com
-   BREVO_SENDER_NAME=Golden Desert Tours
+   BREVO_SENDER_NAME=Morocco Al Hamada Tour
    NOTIFICATION_EMAIL=adresse_fuer_eingehende_anfragen@example.com
    ```
 
@@ -101,7 +101,7 @@ Python 3.10 oder neuer wird empfohlen.
 - Das Frontend wird aus dem Repository-Ordner über GitHub Pages veröffentlicht.
 - Das Backend läuft getrennt auf Uberspace.
 - Nach Änderungen an `Backend/main.py` muss der Backend-Prozess auf Uberspace entsprechend neu geladen bzw. neu gestartet werden.
-- Die CORS-Freigabe in `Backend/main.py` ist auf die GitHub-Pages-Origin `https://goldendesertg.github.io` beschränkt. Bei einer späteren eigenen Domain muss deren Origin dort zusätzlich eingetragen werden.
+- Die CORS-Freigabe in `Backend/main.py` ist auf die GitHub-Pages-Origin `https://maroccoalhamadatour.github.io` beschränkt. Bei einer späteren eigenen Domain muss deren Origin dort zusätzlich eingetragen werden.
 
 ## Sicherheit und Datenschutz
 
