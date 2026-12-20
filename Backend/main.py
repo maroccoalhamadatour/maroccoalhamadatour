@@ -25,9 +25,9 @@ BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 
 app = FastAPI(
-    title="Golden Desert Tours API",
+    title="Morocco Al Hamada Tour API",
     version="1.0.0",
-    description="Backend für die Website Golden Desert Tours"
+    description="Backend für die Website Morocco Al Hamada Tour"
 )
 
 
@@ -70,7 +70,7 @@ BREVO_SENDER_EMAIL = os.getenv(
 
 BREVO_SENDER_NAME = os.getenv(
     "BREVO_SENDER_NAME",
-    "Golden Desert Tours"
+    "Morocco Al Hamada Tour"
 ).strip()
 
 NOTIFICATION_EMAIL = os.getenv(
@@ -129,7 +129,7 @@ def sende_brevo_email(anfrage: KontaktAnfrage):
     <body style="font-family: Arial, sans-serif; color: #333;">
 
         <h2 style="color: #174b3b;">
-            Neue Kontaktanfrage - Golden Desert Tours
+            Neue Kontaktanfrage - Morocco Al Hamada Tour
         </h2>
 
         <p>Es ist eine neue Anfrage über die Website eingegangen.</p>
@@ -150,7 +150,7 @@ def sende_brevo_email(anfrage: KontaktAnfrage):
 
         <p style="color: #777; font-size: 12px;">
             Diese Nachricht wurde automatisch über
-            Golden Desert Tours versendet.
+            Morocco Al Hamada Tour versendet.
         </p>
 
     </body>
@@ -158,7 +158,7 @@ def sende_brevo_email(anfrage: KontaktAnfrage):
     """
 
     text_inhalt = f"""
-Neue Kontaktanfrage - Golden Desert Tours
+Neue Kontaktanfrage - Morocco Al Hamada Tour
 
 Name: {anfrage.name}
 E-Mail: {anfrage.email}
@@ -177,14 +177,14 @@ Nachricht:
         "to": [
             {
                 "email": NOTIFICATION_EMAIL,
-                "name": "Golden Desert Tours"
+                "name": "Morocco Al Hamada Tour"
             }
         ],
         "replyTo": {
             "email": anfrage.email,
             "name": anfrage.name
         },
-        "subject": "Neue Kontaktanfrage - Golden Desert Tours",
+        "subject": "Neue Kontaktanfrage - Morocco Al Hamada Tour",
         "htmlContent": html_inhalt,
         "textContent": text_inhalt
     }
@@ -226,7 +226,7 @@ Nachricht:
 def startseite():
 
     return {
-        "projekt": "Golden Desert Tours",
+        "projekt": "Morocco Al Hamada Tour",
         "status": "online",
         "version": "1.0.0"
     }
@@ -241,7 +241,7 @@ def api_status():
 
     return {
         "status": "online",
-        "projekt": "Golden Desert Tours",
+        "projekt": "Morocco Al Hamada Tour",
         "brevo_konfiguriert": bool(BREVO_API_KEY)
     }
 
@@ -414,7 +414,7 @@ def _uebersetze(text: str, von: str, nach: str):
         + quote(von + "|" + nach, safe="|")
     )
     request = urllib.request.Request(
-        url, headers={"User-Agent": "GoldenDesertTours/1.0"}
+        url, headers={"User-Agent": "MoroccoAlHamadaTour/1.0"}
     )
     try:
         with urllib.request.urlopen(request, timeout=12) as response:
@@ -443,7 +443,7 @@ def _bewertungs_email(bewertung):
     sprache = escape(bewertung["language"])
     html_inhalt = f"""
     <html><body style="font-family:Arial,sans-serif;color:#333">
-      <h2>Neue Bewertung – Golden Desert Tours</h2>
+      <h2>Neue Bewertung – Morocco Al Hamada Tour</h2>
       <p><strong>Name:</strong> {name}</p>
       <p><strong>Sterne:</strong> {"★" * bewertung["rating"]} ({bewertung["rating"]}/5)</p>
       <p><strong>Sprache:</strong> {sprache}</p>
@@ -453,7 +453,7 @@ def _bewertungs_email(bewertung):
     """
     daten = {
         "sender": {"name": BREVO_SENDER_NAME, "email": BREVO_SENDER_EMAIL},
-        "to": [{"email": NOTIFICATION_EMAIL, "name": "Golden Desert Tours"}],
+        "to": [{"email": NOTIFICATION_EMAIL, "name": "Morocco Al Hamada Tour"}],
         "subject": "Neue Kundenbewertung – Freigabe erforderlich",
         "htmlContent": html_inhalt,
         "textContent": (
