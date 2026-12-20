@@ -365,6 +365,11 @@ background-image:url("../images/neu_zelte_leuchten_im_dunkeln.jpg");
 background-position:center 100%;
 }
 
+.photo-standard-camp{
+background-image:url("../images/neu_zelte_leuchten_im_dunkeln2.jpg");
+background-position:center;
+}
+
 .photo-transfer{
 background-image:url("../images/A%C3%A9rodrome%20Errachidia-Moulay%20Ali%20Ch%C3%A9rif.webp");
 background-position:center 35%;
