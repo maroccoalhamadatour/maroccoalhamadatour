@@ -148,7 +148,7 @@ align-items:center;
 padding:0 10%;
 overflow:hidden;
 color:#fff;
-background:#4b493c url("../images/neu_al_hamada_tour.jpg") center 78%/cover no-repeat
+background:#4b493c url("../images/neu_al_hamada_tour%20-%20Kopie.jpg") center/cover no-repeat
 }
 
 .hero-shade{
@@ -934,7 +934,7 @@ border-bottom:1px solid var(--line)
 height:630px;
 min-height:560px;
 padding:0 7%;
-background-position:58% 78%
+background-position:center
 }
 
 .hero-copy{font-size:13px}
