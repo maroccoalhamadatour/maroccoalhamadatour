@@ -1478,7 +1478,7 @@ body.travel-modal-open{overflow:hidden}
 .trekking-visual{position:relative;min-width:0}
 .trekking-photo{
   min-height:650px;
-  background:linear-gradient(180deg,transparent 58%,rgba(13,25,20,.62)),url("../images/karavane.jpg") center/cover no-repeat;
+  background:linear-gradient(180deg,transparent 58%,rgba(13,25,20,.62)),url("../images/riesenkaravane.jpg") center/cover no-repeat;
   background-color:#b9a17c;
 }
 .trekking-photo-note{
