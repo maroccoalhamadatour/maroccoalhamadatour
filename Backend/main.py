@@ -40,6 +40,7 @@ app.add_middleware(
     allow_origins=[
         "https://goldendesertg.github.io",
         "https://golden-desert-tours.github.io",
+        "https://maroccoalhamadatour.github.io",
     ],
     allow_credentials=False,
     allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
