@@ -351,6 +351,11 @@ background-image:url("../images/eurojepfahrerinderwueste.jpg");
 background-position:center 28%
 }
 
+.photo-short-jeep{
+background-image:url("../images/neu_jeep_weiß.jpg");
+background-position:center;
+}
+
 .photo-camel{
 background-image:url("../images/kamelreiter.jpg")
 }
