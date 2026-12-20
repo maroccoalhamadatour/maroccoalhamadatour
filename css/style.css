@@ -1538,3 +1538,15 @@ html[dir="rtl"] .trekking-email-link{margin-left:0;margin-right:18px}
  .trekking-email-link{display:block;width:max-content;margin:14px 0 0}
  html[dir="rtl"] .trekking-email-link{margin-right:0}
 }
+
+
+/* MOBILE HERO: CTA oberhalb der Bildaufschrift platzieren */
+@media (max-width: 680px) {
+  .hero-content {
+    transform: translateY(-85px);
+  }
+
+  .hero-actions {
+    margin-top: 24px;
+  }
+}
