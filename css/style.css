@@ -1567,15 +1567,16 @@ html[dir="rtl"] .trekking-email-link{margin-left:0;margin-right:18px}
 .expedition-image{
   position:relative;
   min-height:0;
-  overflow:hidden;
+  overflow:visible;
   background:#e8e1d4;
 }
 .expedition-image img{
   display:block;
   width:100%;
-  height:620px;
+  height:auto;
   min-height:0;
-  object-fit:cover;
+  max-height:none;
+  object-fit:contain;
   object-position:center;
 }
 .expedition-image-caption{
