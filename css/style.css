@@ -1711,3 +1711,22 @@ html[dir="rtl"] .trekking-email-link{margin-left:0;margin-right:18px}
   transform:scale(1.06);
   transform-origin:center center;
 }
+
+
+/* MOBIL: GANZES HAMADA-EXPEDITION-FOTO ZEIGEN – KEIN ABSCHNEIDEN */
+@media(max-width:600px){
+  .expedition-image{
+    height:auto !important;
+    min-height:0 !important;
+    overflow:visible;
+  }
+  .expedition-image img{
+    display:block;
+    width:100%;
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none;
+    object-fit:contain !important;
+    object-position:center center !important;
+  }
+}
