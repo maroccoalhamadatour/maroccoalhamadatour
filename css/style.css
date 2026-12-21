@@ -1644,3 +1644,34 @@ html[dir="rtl"] .trekking-email-link{margin-left:0;margin-right:18px}
   .expedition-content h2{font-size:34px}
   .expedition-lead{font-size:14px}
 }
+
+/* MOBILE-FIX: THE HAMADA TOUR – TITEL UND EXPEDITION VOLLSTÄNDIG ANZEIGEN */
+@media(max-width:600px){
+  .expedition-content{
+    min-width:0;
+    width:100%;
+    overflow:visible;
+  }
+  .expedition-content h2{
+    width:100%;
+    max-width:100%;
+    font-size:clamp(27px,7.2vw,32px);
+    line-height:1.2;
+    letter-spacing:normal;
+    overflow-wrap:normal;
+    word-break:normal;
+    hyphens:none;
+  }
+  .expedition-content h2 em{
+    display:inline;
+    white-space:normal;
+  }
+  .expedition-subtitle{
+    max-width:100%;
+    font-size:11px;
+    line-height:1.5;
+    letter-spacing:1px;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+}
