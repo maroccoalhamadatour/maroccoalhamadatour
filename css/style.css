@@ -1566,26 +1566,29 @@ html[dir="rtl"] .trekking-email-link{margin-left:0;margin-right:18px}
 }
 .expedition-image{
   position:relative;
-  min-height:620px;
+  min-height:0;
   overflow:hidden;
   background:#e8e1d4;
 }
 .expedition-image img{
   display:block;
   width:100%;
-  height:100%;
-  min-height:620px;
+  height:620px;
+  min-height:0;
   object-fit:cover;
   object-position:center;
 }
 .expedition-image-caption{
-  position:absolute;
-  left:20px;
-  bottom:20px;
+  position:relative;
+  display:table;
+  left:auto;
+  bottom:auto;
+  max-width:100%;
   padding:10px 14px;
   color:#fff;
-  background:#14221bd9;
+  background:#14221b;
   font-size:9px;
+  line-height:1.5;
   letter-spacing:1.7px;
 }
 .expedition-content .intro-label{
@@ -1637,10 +1640,10 @@ html[dir="rtl"] .trekking-email-link{margin-left:0;margin-right:18px}
 .expedition-cta{display:inline-flex;align-items:center;gap:14px}
 @media(max-width:850px){
   .expedition-layout{grid-template-columns:1fr}
-  .expedition-image,.expedition-image img{min-height:420px}
+  .expedition-image img{height:420px;min-height:0}
 }
 @media(max-width:600px){
-  .expedition-image,.expedition-image img{min-height:330px}
+  .expedition-image img{height:330px;min-height:0}
   .expedition-content h2{font-size:34px}
   .expedition-lead{font-size:14px}
 }
