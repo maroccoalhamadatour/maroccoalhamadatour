@@ -1366,9 +1366,10 @@ html[dir="rtl"] .review-form-wrap,html[dir="rtl"] .review-card{text-align:right}
 }
 
 
-/* ERSTES ABENTEUER-BILD: BILDAUSSCHNITT DEUTLICH NACH OBEN VERSCHIEBEN */
+/* ERSTES ABENTEUER-BILD: WÜSTENFOTO SAUBER UND VOLLFLÄCHIG ANZEIGEN */
 .tour-large .tour-photo.photo-sahara{
-  background-position: center -35% !important;
+  background-position: center center !important;
+  background-size: cover !important;
 }
 
 
