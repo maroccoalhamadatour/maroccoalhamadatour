@@ -1678,3 +1678,29 @@ html[dir="rtl"] .trekking-email-link{margin-left:0;margin-right:18px}
     overflow-wrap:anywhere;
   }
 }
+
+
+/* MOBILE-FIX 2: THE HAMADA TOUR – TITEL NICHT ABSCHNEIDEN */
+@media(max-width:600px){
+  .expedition-content h2{
+    display:block !important;
+    position:relative;
+    left:0;
+    width:100%;
+    box-sizing:border-box;
+    padding:0 4px 4px;
+    margin:0 0 10px;
+    text-indent:0;
+    text-align:left;
+    white-space:normal !important;
+    overflow:visible !important;
+    overflow-wrap:normal !important;
+    word-break:normal !important;
+    font-size:clamp(25px,7vw,31px) !important;
+    line-height:1.22;
+  }
+  .expedition-content h2 em{
+    display:block !important;
+    white-space:normal !important;
+  }
+}
