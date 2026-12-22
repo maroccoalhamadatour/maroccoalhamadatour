@@ -129,7 +129,7 @@ transform:scaleX(1)
 .nav-dropdown-toggle:hover,.nav-dropdown.open .nav-dropdown-toggle{color:var(--gold)}
 .dropdown-arrow{display:inline-block;width:9px;height:9px;margin-left:9px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:rotate(45deg) translateY(-2px);transform-origin:center;transition:transform .2s ease}
 .nav-dropdown:hover .dropdown-arrow,.nav-dropdown:focus-within .dropdown-arrow,.nav-dropdown.open .dropdown-arrow{transform:rotate(225deg) translateY(-2px)}
-.nav-submenu{display:none;position:fixed;z-index:100;top:88px;left:0;right:0;transform:none;width:100vw;min-width:0;box-sizing:border-box;padding:9px max(24px,calc((100vw - 900px)/2));background:transparent;border:0;box-shadow:none;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:0}.nav-submenu::after{content:"";position:absolute;z-index:-1;inset:0;width:100%;background:#FC652A;border:1px solid #FC652A;box-shadow:0 12px 28px rgba(0,0,0,.10)}
+.nav-submenu{display:none;position:fixed;z-index:100;top:88px;left:0;right:0;transform:none;width:100vw;min-width:0;box-sizing:border-box;padding:9px max(24px,calc((100vw - 900px)/2));background:transparent;border:0;box-shadow:none;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:clamp(24px,4vw,60px)}.nav-submenu::after{content:"";position:absolute;z-index:-1;inset:0;width:100%;background:#FC652A;border:1px solid #FC652A;box-shadow:0 12px 28px rgba(0,0,0,.10)}
 .nav-dropdown.open .nav-submenu{display:grid}
 .nav-dropdown:hover .nav-submenu,
 .nav-dropdown:focus-within .nav-submenu{display:grid}
@@ -138,7 +138,7 @@ transform:scaleX(1)
 .nav-dropdown:focus-within .nav-dropdown-toggle{color:var(--gold)}
 
 .nav-submenu::before{content:"";position:absolute;left:0;right:0;top:-37px;height:37px}
-.nav-submenu a{display:inline-block;width:auto;justify-self:center;box-sizing:border-box;padding:11px 0;font-size:13px;font-weight:600;color:#fff;text-decoration:none;text-align:center;white-space:nowrap}
+.nav-submenu a{display:inline-block;width:auto;box-sizing:border-box;padding:11px 0;font-size:13px;font-weight:600;color:#fff;text-decoration:none;text-align:center;white-space:nowrap}.nav-submenu a:nth-child(1){justify-self:end}.nav-submenu a:nth-child(2){justify-self:center}.nav-submenu a:nth-child(3){justify-self:start}
 .nav-submenu a:hover{color:#fff;background:transparent;text-decoration:underline;text-decoration-color:#fff;text-decoration-thickness:1px;text-underline-offset:5px}
 
 .language{
