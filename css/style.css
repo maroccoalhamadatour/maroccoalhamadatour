@@ -1593,7 +1593,7 @@ html[dir="rtl"] .trekking-email-link{margin-left:0;margin-right:18px}
   background:var(--cream);
 }
 .hamada-visual{position:sticky;top:35px;min-width:0}
-.hamada-visual img{display:block;width:100%;height:760px;object-fit:cover;object-position:center;border-radius:2px}
+.hamada-visual img{display:block;width:100%;height:auto;object-fit:contain;object-position:center;border-radius:2px}
 .hamada-image-label{position:absolute;left:24px;bottom:24px;z-index:2;direction:ltr;text-align:left;align-items:flex-start;color:#fff;display:flex;flex-direction:column;gap:8px;padding:12px 16px;background:linear-gradient(90deg,rgba(10,20,15,.72),rgba(10,20,15,.18));text-shadow:0 2px 8px #0009;max-width:calc(100% - 48px);box-sizing:border-box}
 .hamada-image-label span{font-size:9px;letter-spacing:2px}
 .hamada-image-label strong{display:block;font:600 25px var(--serif);letter-spacing:1px;white-space:nowrap}
@@ -1618,11 +1618,11 @@ html[dir="rtl"] .hamada-detail ul,html[dir="rtl"] .hamada-detail ol{padding-left
 @media(max-width:900px){
  .hamada-expedition{grid-template-columns:1fr;gap:38px;padding-top:75px;padding-bottom:80px}
  .hamada-visual{position:relative;top:auto}
- .hamada-visual img{height:520px}
+ .hamada-visual img{height:auto}
 }
 @media(max-width:680px){
  .hamada-expedition{padding-top:65px;padding-bottom:70px}
- .hamada-visual img{height:390px}
+ .hamada-visual img{height:auto}
  .hamada-inclusions,.hamada-facts{grid-template-columns:1fr;gap:12px}
  .hamada-detail{padding:18px 0}
  .hamada-image-label{left:18px;bottom:18px}
