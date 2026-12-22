@@ -125,7 +125,7 @@ transform:scaleX(1)
 .nav-dropdown{position:relative;display:flex;align-items:center}
 .nav-dropdown-toggle{position:relative;border:0;background:transparent;padding:0;font:600 14px var(--sans);color:#48534b;cursor:pointer}
 .nav-dropdown-toggle:hover,.nav-dropdown.open .nav-dropdown-toggle{color:var(--gold)}
-.dropdown-arrow{display:inline-block;font-size:23px;font-weight:300;font-family:Arial,sans-serif;margin-left:8px;line-height:.7;vertical-align:-2px;transition:transform .2s ease}
+.dropdown-arrow{display:inline-block;width:13px;height:13px;margin-left:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transform-origin:center;transition:transform .2s ease}
 .nav-dropdown:hover .dropdown-arrow,.nav-dropdown:focus-within .dropdown-arrow,.nav-dropdown.open .dropdown-arrow{transform:rotate(180deg)}
 .nav-submenu{display:none;position:absolute;z-index:100;top:calc(100% + 36px);left:-16px;min-width:220px;padding:9px 0;background:var(--cream);border:1px solid var(--line);box-shadow:0 12px 28px rgba(0,0,0,.10)}
 .nav-dropdown.open .nav-submenu{display:block}
