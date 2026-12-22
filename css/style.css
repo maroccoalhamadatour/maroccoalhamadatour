@@ -1543,6 +1543,9 @@ body.travel-modal-open{overflow:hidden}
 .trekking-facts div{display:flex;flex-direction:column;gap:8px}
 .trekking-facts span{font-size:9px;letter-spacing:1.6px;color:#9a7848;font-weight:700}
 .trekking-facts strong{font-size:12px;line-height:1.75;font-weight:500;color:#50594f}
+.trekking-facts h3{font:600 20px var(--serif);margin:0 0 8px;color:var(--ink)}
+.trekking-facts ul{margin:0;padding-left:18px;color:#62685f;font-size:12px;line-height:1.8}
+.trekking-facts li{margin-bottom:5px;padding-left:3px}
 .trekking-why{padding-top:25px}
 .trekking-why h3{font:600 22px var(--serif);margin-bottom:14px}
 .trekking-why ul{padding-left:19px;margin:0;color:#62685f;font-size:12px;line-height:1.9}
