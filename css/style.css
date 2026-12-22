@@ -91,7 +91,7 @@ gap:27px
 
 .nav>a:not(.nav-cta){
 position:relative;
-font-size:12px;
+font-size:14px;
 font-weight:600;
 color:#48534b;
 text-decoration:none;
@@ -123,7 +123,7 @@ transform:scaleX(1)
 
 
 .nav-dropdown{position:relative;display:flex;align-items:center}
-.nav-dropdown-toggle{position:relative;border:0;background:transparent;padding:0;font:600 12px var(--sans);color:#48534b;cursor:pointer}
+.nav-dropdown-toggle{position:relative;border:0;background:transparent;padding:0;font:600 14px var(--sans);color:#48534b;cursor:pointer}
 .nav-dropdown-toggle:hover,.nav-dropdown.open .nav-dropdown-toggle{color:var(--gold)}
 .dropdown-arrow{font-size:10px;margin-left:4px}
 .nav-submenu{display:none;position:absolute;z-index:100;top:calc(100% + 17px);left:-16px;min-width:220px;padding:9px 0;background:var(--cream);border:1px solid var(--line);box-shadow:0 12px 28px rgba(0,0,0,.10)}
@@ -134,14 +134,14 @@ transform:scaleX(1)
 .nav-dropdown:focus-within .nav-dropdown-toggle{color:var(--gold)}
 
 .nav-submenu::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px}
-.nav-submenu a{display:block;padding:11px 16px;font-size:12px;font-weight:600;color:#48534b;text-decoration:none;white-space:nowrap}
+.nav-submenu a{display:block;padding:11px 16px;font-size:13px;font-weight:600;color:#48534b;text-decoration:none;white-space:nowrap}
 .nav-submenu a:hover{color:var(--gold);background:rgba(198,154,85,.08)}
 
 .language{
 border:0;
 background:transparent;
 color:var(--ink);
-font:600 11px var(--sans);
+font:600 12px var(--sans);
 padding:8px;
 cursor:pointer
 }
@@ -150,7 +150,7 @@ cursor:pointer
 background:var(--ink);
 color:#fff;
 padding:14px 19px;
-font-size:11px
+font-size:12px
 }
 
 .menu-toggle{display:none}
@@ -961,12 +961,12 @@ border-bottom:1px solid var(--line)
 
 .nav.open{display:flex}
 
-.nav>a:not(.nav-cta){font-size:13px}
+.nav>a:not(.nav-cta){font-size:15px}
 
 .nav-dropdown{display:block}
-.nav-dropdown-toggle{font-size:13px;text-align:left}
+.nav-dropdown-toggle{font-size:15px;text-align:left}
 .nav-submenu{position:static;min-width:0;margin-top:10px;padding:4px 0 4px 13px;border:0;border-left:1px solid var(--gold);box-shadow:none;background:transparent}
-.nav-submenu a{padding:9px 8px;white-space:normal}
+.nav-submenu a{padding:9px 8px;font-size:14px;white-space:normal}
 
 .nav-cta{text-align:center}
 
