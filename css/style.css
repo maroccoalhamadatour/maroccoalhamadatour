@@ -971,7 +971,7 @@ border-bottom:1px solid var(--line)
 .nav-dropdown-toggle{font-size:15px;text-align:left}
 .nav-submenu{position:static;left:auto;transform:none;width:auto;min-width:0;margin-top:10px;padding:4px 0;border:0;box-shadow:none;background:#FC652A;justify-content:flex-start}.nav-submenu::after{display:none}
 .nav-dropdown.open .nav-submenu,.nav-dropdown:hover .nav-submenu,.nav-dropdown:focus-within .nav-submenu{display:block}
-.nav-submenu a{display:inline-block;width:auto;padding:9px 0;font-size:14px;white-space:normal}
+.nav-submenu a{display:block;width:100%;padding:9px 0;font-size:14px;white-space:normal;text-align:left}
 
 .nav-cta{text-align:center}
 
