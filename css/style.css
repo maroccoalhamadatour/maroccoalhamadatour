@@ -1646,6 +1646,12 @@ html[dir="rtl"] .trekking-email-link{margin-left:0;margin-right:18px}
   font-size:13px;
   line-height:1.8;
 }
+@media(min-width:851px){
+  .expedition-heritage p{
+    width:calc(100% + clamp(260px, 40vw, 620px));
+    max-width:none;
+  }
+}
 .expedition-heritage .expedition-cta{
   margin-top:2px;
 }
