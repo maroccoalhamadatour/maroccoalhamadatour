@@ -1560,9 +1560,9 @@ html[dir="rtl"] .trekking-email-link{margin-left:0;margin-right:18px}
 }
 .expedition-layout{
   display:grid;
-  grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);
-  gap:clamp(28px,5vw,68px);
-  align-items:center;
+  grid-template-columns:minmax(0,1.12fr) minmax(0,0.88fr);
+  gap:clamp(28px,4vw,56px);
+  align-items:start;
 }
 .expedition-image{
   position:relative;
@@ -1707,11 +1707,7 @@ html[dir="rtl"] .trekking-email-link{margin-left:0;margin-right:18px}
 }
 
 
-/* THE HAMADA TOUR – BILD LEICHT HERANZOOMEN */
-.hamada-expedition .expedition-image img{
-  transform:scale(1.06);
-  transform-origin:center center;
-}
+/* Bildgröße wird über die breitere Bildspalte gesteuert; kein zusätzlicher Zoom. */
 
 
 /* MOBIL: GANZES HAMADA-EXPEDITION-FOTO ZEIGEN – KEIN ABSCHNEIDEN */
