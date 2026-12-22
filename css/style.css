@@ -15,7 +15,8 @@
 
 html{
 scroll-behavior:smooth;
-scroll-padding-top:90px
+scroll-padding-top:90px;
+overflow-x:clip
 }
 
 body{
@@ -23,7 +24,8 @@ margin:0;
 background:var(--cream);
 color:var(--ink);
 font-family:var(--sans);
--webkit-font-smoothing:antialiased
+-webkit-font-smoothing:antialiased;
+overflow-x:clip
 }
 
 a{color:inherit;text-decoration:none}
