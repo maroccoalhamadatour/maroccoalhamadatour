@@ -127,7 +127,7 @@ transform:scaleX(1)
 .nav-dropdown-toggle:hover,.nav-dropdown.open .nav-dropdown-toggle{color:var(--gold)}
 .dropdown-arrow{display:inline-block;width:9px;height:9px;margin-left:9px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:rotate(45deg) translateY(-2px);transform-origin:center;transition:transform .2s ease}
 .nav-dropdown:hover .dropdown-arrow,.nav-dropdown:focus-within .dropdown-arrow,.nav-dropdown.open .dropdown-arrow{transform:rotate(180deg)}
-.nav-submenu{display:none;position:absolute;z-index:100;top:calc(100% + 36px);left:-16px;min-width:220px;padding:9px 0;background:#c7a36f;border:1px solid #b89460;box-shadow:0 12px 28px rgba(0,0,0,.10)}
+.nav-submenu{display:none;position:absolute;z-index:100;top:calc(100% + 36px);left:-16px;min-width:220px;padding:9px 0;background:#FC652A;border:1px solid #FC652A;box-shadow:0 12px 28px rgba(0,0,0,.10)}
 .nav-dropdown.open .nav-submenu{display:block}
 .nav-dropdown:hover .nav-submenu,
 .nav-dropdown:focus-within .nav-submenu{display:block}
@@ -966,7 +966,7 @@ border-bottom:1px solid var(--line)
 
 .nav-dropdown{display:block}
 .nav-dropdown-toggle{font-size:15px;text-align:left}
-.nav-submenu{position:static;min-width:0;margin-top:10px;padding:4px 0;border:0;box-shadow:none;background:#c7a36f}
+.nav-submenu{position:static;min-width:0;margin-top:10px;padding:4px 0;border:0;box-shadow:none;background:#FC652A}
 .nav-submenu a{padding:9px 8px;font-size:14px;white-space:normal}
 
 .nav-cta{text-align:center}
