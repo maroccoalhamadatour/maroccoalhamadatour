@@ -127,7 +127,7 @@ transform:scaleX(1)
 .nav-dropdown-toggle:hover,.nav-dropdown.open .nav-dropdown-toggle{color:var(--gold)}
 .dropdown-arrow{display:inline-block;width:9px;height:9px;margin-left:9px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:rotate(45deg) translateY(-2px);transform-origin:center;transition:transform .2s ease}
 .nav-dropdown:hover .dropdown-arrow,.nav-dropdown:focus-within .dropdown-arrow,.nav-dropdown.open .dropdown-arrow{transform:rotate(180deg)}
-.nav-submenu{display:none;position:absolute;z-index:100;top:calc(100% + 36px);left:-16px;min-width:220px;padding:9px 0;background:#FC652A;border:1px solid #FC652A;box-shadow:0 12px 28px rgba(0,0,0,.10)}
+.nav-submenu{display:none;position:absolute;z-index:100;top:calc(100% + 36px);left:calc((100% - 100vw)/2);width:100vw;box-sizing:border-box;padding:9px 6.5%;background:#FC652A;border:1px solid #FC652A;box-shadow:0 12px 28px rgba(0,0,0,.10)}
 .nav-dropdown.open .nav-submenu{display:block}
 .nav-dropdown:hover .nav-submenu,
 .nav-dropdown:focus-within .nav-submenu{display:block}
