@@ -631,12 +631,28 @@ if (experiencesDropdown && experiencesToggle) {
   experiencesToggle.addEventListener("click", () => {
     if (window.matchMedia("(max-width: 680px)").matches) {
       const open = experiencesDropdown.classList.toggle("open");
+      experiencesDropdown.classList.remove("dismissed");
       experiencesToggle.setAttribute("aria-expanded", String(open));
     }
   });
+
+  // Nach Auswahl eines Unterpunkts das Dropdown schließen.
+  experiencesDropdown.querySelectorAll(".nav-submenu a").forEach(link => {
+    link.addEventListener("click", () => {
+      experiencesDropdown.classList.remove("open");
+      experiencesDropdown.classList.add("dismissed");
+      experiencesToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  // Beim nächsten bewussten Darüberfahren wieder öffnen können.
+  experiencesDropdown.addEventListener("mouseenter", () => {
+    experiencesDropdown.classList.remove("dismissed");
+  });
+
   document.addEventListener("click", event => {
     if (!experiencesDropdown.contains(event.target)) {
-      experiencesDropdown.classList.remove("open");
+      experiencesDropdown.classList.remove("open", "dismissed");
       experiencesToggle.setAttribute("aria-expanded", "false");
     }
   });
