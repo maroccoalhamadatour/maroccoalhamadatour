@@ -133,6 +133,7 @@ transform:scaleX(1)
 .nav-dropdown:hover .nav-dropdown-toggle,
 .nav-dropdown:focus-within .nav-dropdown-toggle{color:var(--gold)}
 
+.nav-submenu::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px}
 .nav-submenu a{display:block;padding:11px 16px;font-size:12px;font-weight:600;color:#48534b;text-decoration:none;white-space:nowrap}
 .nav-submenu a:hover{color:var(--gold);background:rgba(198,154,85,.08)}
 
