@@ -618,6 +618,22 @@ setLanguage(savedLanguage);
 const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
 
+// Dropdown „Erlebnisse“
+const experiencesDropdown = document.getElementById("experiencesDropdown");
+const experiencesToggle = experiencesDropdown?.querySelector(".nav-dropdown-toggle");
+if (experiencesDropdown && experiencesToggle) {
+  experiencesToggle.addEventListener("click", () => {
+    const open = experiencesDropdown.classList.toggle("open");
+    experiencesToggle.setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("click", event => {
+    if (!experiencesDropdown.contains(event.target)) {
+      experiencesDropdown.classList.remove("open");
+      experiencesToggle.setAttribute("aria-expanded", "false");
+    }
+  });
+}
+
 if (menuToggle && mainNav) {
   menuToggle.addEventListener("click", () => {
     const open = mainNav.classList.toggle("open");
