@@ -133,6 +133,7 @@ transform:scaleX(1)
 .nav-dropdown.open .nav-submenu{display:grid}
 .nav-dropdown:hover .nav-submenu,
 .nav-dropdown:focus-within .nav-submenu{display:grid}
+.nav-dropdown.dismissed .nav-submenu{display:none!important}
 .nav-dropdown:hover .nav-dropdown-toggle,
 .nav-dropdown:focus-within .nav-dropdown-toggle{color:var(--gold)}
 
