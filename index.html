@@ -34,7 +34,14 @@
 
 <nav class="nav" id="mainNav">
 <a href="#home" data-i18n="navHome">Start</a>
-<a href="#experiences" data-i18n="navTours">Erlebnisse</a>
+<div class="nav-dropdown" id="experiencesDropdown">
+  <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="experiencesSubmenu" data-i18n="navTours">Erlebnisse <span class="dropdown-arrow">▾</span></button>
+  <div class="nav-submenu" id="experiencesSubmenu">
+    <a href="#experiences">Finde dein Abenteuer</a>
+    <a href="#hamada-expedition">The Hamada Tour</a>
+    <a href="#sahara-trekking">Sahara-Trekking</a>
+  </div>
+</div>
 <a href="aktivitaeten.html" data-i18n="navActivities">Aktivitäten</a>
 <a href="#prices" data-i18n="navPrices">Touren</a>
 <a href="#about" data-i18n="navAbout">Über uns</a>
