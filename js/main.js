@@ -37,7 +37,7 @@ const translations = {
     expComfortTitle: "Wüstenerlebnis und ausgewählter Komfort",
     expComfortCopy: "Zwei Nächte verbringen Sie fernab der Zivilisation in privaten, mobilen Expeditionscamps mitten in der Wüste. Hinzu kommen drei sorgfältig ausgewählte Unterkünfte: eine authentische Wüstenlodge in Foum Zguid, ein luxuriöses Bivouac (Bivouac Luxe) mit Kamelritt zum Sonnenuntergang in Merzouga sowie ein charaktervolles Riad oder Gästehaus in Boumalne Dades.",
     expHeritageTitle: "Kultur, Ursprünglichkeit und Exklusivität",
-    expHeritageCopy: "Von Oasentälern und eindrucksvollen Schluchten bis in abgelegene Gebiete nomadischer Gemeinschaften verbindet diese Reise ursprüngliche Landschaften mit dem Kunsthandwerk und der Gastfreundschaft Südmarokkos. Den detaillierten Tagesablauf und die privaten Routenkoordinaten erhalten Sie exklusiv auf Anfrage.",
+    expHeritageCopy: "Von Oasentälern und eindrucksvollen Schluchten bis in abgelegene Gebiete nomadischer Gemeinschaften verbindet diese Reise ursprüngliche Landschaften mit dem Kunsthandwerk und der Gastfreundschaft Südmarokkos. Den detaillierten Tagesablauf und die privaten Routenkoordinaten erhalten Sie exklusiv auf Anfrage.",
     expCta: "Diese private Expedition anfragen <b>↗</b>",
     quote: "Manche Orte besucht man. Andere trägt man für immer im Herzen.",
     aboutLabel: "ÜBER MOROCCO AL HAMADA TOUR",
