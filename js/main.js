@@ -622,9 +622,12 @@ const mainNav = document.getElementById("mainNav");
 const experiencesDropdown = document.getElementById("experiencesDropdown");
 const experiencesToggle = experiencesDropdown?.querySelector(".nav-dropdown-toggle");
 if (experiencesDropdown && experiencesToggle) {
+  // Desktop: Dropdown per Hover; Mobil: per Klick öffnen.
   experiencesToggle.addEventListener("click", () => {
-    const open = experiencesDropdown.classList.toggle("open");
-    experiencesToggle.setAttribute("aria-expanded", String(open));
+    if (window.matchMedia("(max-width: 680px)").matches) {
+      const open = experiencesDropdown.classList.toggle("open");
+      experiencesToggle.setAttribute("aria-expanded", String(open));
+    }
   });
   document.addEventListener("click", event => {
     if (!experiencesDropdown.contains(event.target)) {
