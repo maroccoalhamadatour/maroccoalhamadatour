@@ -1648,9 +1648,12 @@ html[dir="rtl"] .trekking-email-link{margin-left:0;margin-right:18px}
 }
 @media(min-width:851px){
   .expedition-heritage p{
-    width:calc(100% + 55vw);
-    max-width:calc(100vw - 80px);
+    width:calc(178.57% + clamp(28px,4vw,56px));
+    max-width:none;
   }
+}
+.hamada-expedition{
+  overflow-x:clip;
 }
 .expedition-heritage .expedition-cta{
   margin-top:2px;
