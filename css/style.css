@@ -1524,7 +1524,7 @@ body.travel-modal-open{overflow:hidden}
   padding-bottom:105px;
   background:var(--cream);
 }
-.trekking-visual{position:relative;min-width:0}
+.trekking-visual{position:sticky;top:200px;align-self:start;min-width:0}
 .trekking-photo{
   min-height:650px;
   background:linear-gradient(180deg,transparent 58%,rgba(13,25,20,.62)),url("../images/riesenkaravane.jpg") center/cover no-repeat;
@@ -1558,6 +1558,7 @@ html[dir="rtl"] .trekking{direction:rtl}
 html[dir="rtl"] .trekking-why ul{padding-left:0;padding-right:19px}
 html[dir="rtl"] .trekking-email-link{margin-left:0;margin-right:18px}
 @media(max-width:900px){
+ .trekking-visual{position:relative;top:auto}
  .trekking{grid-template-columns:1fr;gap:38px;padding-top:75px;padding-bottom:80px}
  .trekking-photo{min-height:440px}
 }
