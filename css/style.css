@@ -1594,9 +1594,9 @@ html[dir="rtl"] .trekking-email-link{margin-left:0;margin-right:18px}
 }
 .hamada-visual{position:sticky;top:35px;min-width:0}
 .hamada-visual img{display:block;width:100%;height:760px;object-fit:cover;object-position:center;border-radius:2px}
-.hamada-image-label{position:absolute;left:24px;bottom:24px;color:#fff;display:flex;flex-direction:column;gap:8px;text-shadow:0 2px 8px #0009}
+.hamada-image-label{position:absolute;left:24px;bottom:24px;z-index:2;direction:ltr;text-align:left;align-items:flex-start;color:#fff;display:flex;flex-direction:column;gap:8px;padding:12px 16px;background:linear-gradient(90deg,rgba(10,20,15,.72),rgba(10,20,15,.18));text-shadow:0 2px 8px #0009;max-width:calc(100% - 48px);box-sizing:border-box}
 .hamada-image-label span{font-size:9px;letter-spacing:2px}
-.hamada-image-label strong{font:600 25px var(--serif);letter-spacing:1px}
+.hamada-image-label strong{display:block;font:600 25px var(--serif);letter-spacing:1px;white-space:nowrap}
 .hamada-content{min-width:0}
 .hamada-content h2{font-size:clamp(36px,4vw,56px);margin:18px 0 8px}
 .hamada-subtitle{font:600 14px/1.7 var(--serif);color:#9a7848;margin-bottom:22px}
