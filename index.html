@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261221-hamada-full-image-mobile">
-<script src="js/main.js?v=20261223-mobile-menu-refresh" defer></script>
+<link rel="stylesheet" href="css/style.css?v=20261223-activities-dropdown">
+<script src="js/main.js?v=20261223-activities-dropdown" defer></script>
 </head>
 
 <body>
@@ -42,7 +42,17 @@
     <a href="#sahara-trekking" data-i18n="navSaharaTrekking">Sahara-Trekking &amp; Camping-Abenteuer</a>
   </div>
 </div>
-<a href="aktivitaeten.html" data-i18n="navActivities">Aktivitäten</a>
+<div class="nav-dropdown nav-dropdown-activities" id="activitiesDropdown">
+  <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="activitiesSubmenu"><span data-i18n="navActivities">Aktivitäten</span><span class="dropdown-arrow" aria-hidden="true"></span></button>
+  <div class="nav-submenu nav-submenu-activities" id="activitiesSubmenu">
+    <a href="aktivitaet.html?typ=pferde" data-i18n="navActHorse">Reiten</a>
+    <a href="aktivitaet.html?typ=kamel" data-i18n="navActCamel">Kamelreiten</a>
+    <a href="aktivitaet.html?typ=quad" data-i18n="navActQuad">Quadfahren</a>
+    <a href="aktivitaet.html?typ=buggy" data-i18n="navActBuggy">Buggyfahren</a>
+    <a href="aktivitaet.html?typ=jeep" data-i18n="navActJeep">Jeep 4×4</a>
+    <a href="aktivitaet.html?typ=ktm" data-i18n="navActKtm">KTM-Motorräder</a>
+  </div>
+</div>
 <a href="#prices" data-i18n="navPrices">Touren</a>
 <a href="#about" data-i18n="navAbout">Über uns</a>
 <a href="#gallery" data-i18n="navGallery">Galerie</a>
