@@ -738,6 +738,32 @@ setLanguage(savedLanguage);
 const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
 
+// Desktop-Dropdowns: kurze Übergangszeit zwischen Navigation und Untermenü.
+function enableDesktopDropdownHover(dropdown, toggle) {
+  let closeTimer = null;
+
+  const keepOpen = () => {
+    if (window.matchMedia("(max-width: 680px)").matches) return;
+    clearTimeout(closeTimer);
+    dropdown.classList.remove("dismissed");
+    dropdown.classList.add("open");
+    toggle.setAttribute("aria-expanded", "true");
+  };
+
+  const closeAfterLeaving = () => {
+    if (window.matchMedia("(max-width: 680px)").matches) return;
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => {
+      dropdown.classList.remove("open", "dismissed");
+      toggle.setAttribute("aria-expanded", "false");
+    }, 300);
+  };
+
+  dropdown.addEventListener("mouseenter", keepOpen);
+  dropdown.querySelector(".nav-submenu")?.addEventListener("mouseenter", keepOpen);
+  dropdown.addEventListener("mouseleave", closeAfterLeaving);
+}
+
 // Dropdown „Erlebnisse“
 const experiencesDropdown = document.getElementById("experiencesDropdown");
 const experiencesToggle = experiencesDropdown?.querySelector(".nav-dropdown-toggle");
@@ -760,11 +786,8 @@ if (experiencesDropdown && experiencesToggle) {
     });
   });
 
-  // Erst wenn der Mauszeiger das Dropdown verlassen hat, darf es
-  // beim nächsten Darüberfahren wieder geöffnet werden.
-  experiencesDropdown.addEventListener("mouseleave", () => {
-    experiencesDropdown.classList.remove("dismissed");
-  });
+  // Das Untermenü bleibt beim Überbrücken des Abstands kurz geöffnet.
+  enableDesktopDropdownHover(experiencesDropdown, experiencesToggle);
 
   document.addEventListener("click", event => {
     if (!experiencesDropdown.contains(event.target)) {
@@ -795,10 +818,8 @@ if (activitiesDropdown && activitiesToggle) {
     });
   });
 
-  // Nach Verlassen mit der Maus kann das Dropdown wieder öffnen.
-  activitiesDropdown.addEventListener("mouseleave", () => {
-    activitiesDropdown.classList.remove("dismissed");
-  });
+  // Gleiches Hover-Verhalten wie bei „Erlebnisse“.
+  enableDesktopDropdownHover(activitiesDropdown, activitiesToggle);
 
   document.addEventListener("click", event => {
     if (!activitiesDropdown.contains(event.target)) {
