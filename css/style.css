@@ -973,6 +973,7 @@ border-bottom:1px solid var(--line)
 .nav-dropdown.open .nav-submenu,.nav-dropdown:hover .nav-submenu,.nav-dropdown:focus-within .nav-submenu{display:block}
 .nav-submenu a{display:block;width:100%;padding:9px 0;font-size:14px;white-space:normal;text-align:center}
 .nav-submenu a:first-child::after{content:"";display:block;width:72%;height:1px;margin:15px auto 2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.58) 22%,rgba(255,255,255,.58) 78%,transparent)}
+.nav-submenu a:nth-child(2)::after{content:"";display:block;width:72%;height:1px;margin:15px auto 2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.58) 22%,rgba(255,255,255,.58) 78%,transparent)}
 
 .nav-cta{text-align:center}
 
