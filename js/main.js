@@ -779,10 +779,19 @@ if (menuToggle && mainNav) {
     menuToggle.setAttribute("aria-expanded", String(open));
   });
 
+  // Jeder Navigationslink schließt das mobile Menü und ein eventuell
+  // geöffnetes Erlebnisse-Dropdown – auch beim Wechsel zu „Start“.
   mainNav.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => {
       mainNav.classList.remove("open");
       menuToggle.setAttribute("aria-expanded", "false");
+
+      if (experiencesDropdown) {
+        experiencesDropdown.classList.remove("open", "dismissed");
+      }
+      if (experiencesToggle) {
+        experiencesToggle.setAttribute("aria-expanded", "false");
+      }
     });
   });
 }
