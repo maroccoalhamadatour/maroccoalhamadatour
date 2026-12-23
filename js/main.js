@@ -760,8 +760,9 @@ if (experiencesDropdown && experiencesToggle) {
     });
   });
 
-  // Beim nächsten bewussten Darüberfahren wieder öffnen können.
-  experiencesDropdown.addEventListener("mouseenter", () => {
+  // Erst wenn der Mauszeiger das Dropdown verlassen hat, darf es
+  // beim nächsten Darüberfahren wieder geöffnet werden.
+  experiencesDropdown.addEventListener("mouseleave", () => {
     experiencesDropdown.classList.remove("dismissed");
   });
 
