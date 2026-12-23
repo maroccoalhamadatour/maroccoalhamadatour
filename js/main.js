@@ -796,6 +796,29 @@ if (menuToggle && mainNav) {
   });
 }
 
+  // „Start“ auf Mobilgeräten ausdrücklich zum Seitenanfang führen.
+  // Der Link wird separat behandelt, damit das Menü sicher schließt.
+  const startLink = mainNav.querySelector('a[href="#home"]');
+  startLink?.addEventListener("click", event => {
+    if (window.matchMedia("(max-width: 680px)").matches) {
+      event.preventDefault();
+      mainNav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+
+      if (experiencesDropdown) {
+        experiencesDropdown.classList.remove("open", "dismissed");
+      }
+      if (experiencesToggle) {
+        experiencesToggle.setAttribute("aria-expanded", "false");
+      }
+
+      if (window.location.hash !== "#home") {
+        history.replaceState(null, "", "#home");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+
 // Aktiven Navigationspunkt erst nach dem Scrollen aktualisieren
 (() => {
   const links = Array.from(document.querySelectorAll('#mainNav a[href^="#"]'))
