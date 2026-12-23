@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#17251f"><title>Aktivitäten in Merzouga | Morocco Al Hamada Tour</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261218-activities-collage-tiles"><script src="js/main.js?v=20261218-contact" defer></script>
+<link rel="stylesheet" href="css/style.css?v=20261223-activities-dropdown"><script src="js/main.js?v=20261223-activities-dropdown" defer></script>
 </head>
 <body>
 <div class="topline"><span data-i18n="topline">Dein Abenteuer beginnt in Marokko</span><span>MOROCCO · SAHARA · ADVENTURE</span></div>
@@ -23,7 +23,17 @@
     <a href="index.html#sahara-trekking" data-i18n="navSaharaTrekking">Sahara-Trekking &amp; Camping-Abenteuer</a>
   </div>
 </div>
-<a href="aktivitaeten.html" class="active" aria-current="page" data-i18n="navActivities">Aktivitäten</a><a href="index.html#prices" data-i18n="navPrices">Touren</a>
+<div class="nav-dropdown nav-dropdown-activities active" id="activitiesDropdown">
+  <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="activitiesSubmenu"><span data-i18n="navActivities">Aktivitäten</span><span class="dropdown-arrow" aria-hidden="true"></span></button>
+  <div class="nav-submenu nav-submenu-activities" id="activitiesSubmenu">
+    <a href="aktivitaet.html?typ=pferde" data-i18n="navActHorse">Reiten</a>
+    <a href="aktivitaet.html?typ=kamel" data-i18n="navActCamel">Kamelreiten</a>
+    <a href="aktivitaet.html?typ=quad" data-i18n="navActQuad">Quadfahren</a>
+    <a href="aktivitaet.html?typ=buggy" data-i18n="navActBuggy">Buggyfahren</a>
+    <a href="aktivitaet.html?typ=jeep" data-i18n="navActJeep">Jeep 4×4</a>
+    <a href="aktivitaet.html?typ=ktm" data-i18n="navActKtm">KTM-Motorräder</a>
+  </div>
+</div><a href="index.html#prices" data-i18n="navPrices">Touren</a>
 <a href="index.html#about" data-i18n="navAbout">Über uns</a><a href="index.html#gallery" data-i18n="navGallery">Galerie</a>
 <a href="index.html#reviews" data-review-i18n="nav">Bewertungen</a><a href="index.html#contact" data-i18n="navContact">Kontakt</a>
 <select id="languageSelect" class="language" aria-label="Sprache"><option value="de">🇩🇪 DE</option><option value="en">🇬🇧 EN</option><option value="fr">🇫🇷 FR</option><option value="es">🇪🇸 ES</option><option value="ar">🇸🇦 AR</option></select>
