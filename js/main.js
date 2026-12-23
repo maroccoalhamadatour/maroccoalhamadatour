@@ -774,26 +774,35 @@ if (experiencesDropdown && experiencesToggle) {
   });
 }
 
-// Dropdown „Aktivitäten“ – öffnet auf Desktop und Mobilgeräten per Klick.
+// Dropdown „Aktivitäten“ – Desktop per Hover, Mobilgeräte per Klick.
 const activitiesDropdown = document.getElementById("activitiesDropdown");
 const activitiesToggle = activitiesDropdown?.querySelector(".nav-dropdown-toggle");
 if (activitiesDropdown && activitiesToggle) {
-  activitiesToggle.addEventListener("click", event => {
-    event.preventDefault();
-    const open = activitiesDropdown.classList.toggle("open");
-    activitiesToggle.setAttribute("aria-expanded", String(open));
+  activitiesToggle.addEventListener("click", () => {
+    if (window.matchMedia("(max-width: 680px)").matches) {
+      const open = activitiesDropdown.classList.toggle("open");
+      activitiesDropdown.classList.remove("dismissed");
+      activitiesToggle.setAttribute("aria-expanded", String(open));
+    }
   });
 
+  // Nach Auswahl eines Unterpunkts das Dropdown schließen.
   activitiesDropdown.querySelectorAll(".nav-submenu a").forEach(link => {
     link.addEventListener("click", () => {
       activitiesDropdown.classList.remove("open");
+      activitiesDropdown.classList.add("dismissed");
       activitiesToggle.setAttribute("aria-expanded", "false");
     });
   });
 
+  // Nach Verlassen mit der Maus kann das Dropdown wieder öffnen.
+  activitiesDropdown.addEventListener("mouseleave", () => {
+    activitiesDropdown.classList.remove("dismissed");
+  });
+
   document.addEventListener("click", event => {
     if (!activitiesDropdown.contains(event.target)) {
-      activitiesDropdown.classList.remove("open");
+      activitiesDropdown.classList.remove("open", "dismissed");
       activitiesToggle.setAttribute("aria-expanded", "false");
     }
   });
