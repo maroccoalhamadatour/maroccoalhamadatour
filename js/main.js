@@ -130,7 +130,7 @@ const translations = {
     topline: "Your adventure begins in Morocco",
     navHome: "Home", navTours: "Experiences", navAbout: "About us",
     navFindAdventure: "Find Your Adventure", navHamada: "The Hamada Tour", navSaharaTrekking: "Sahara Trekking & Camping Adventure",
-    navGallery: "Gallery", navActivities: "Activities", navPrices: "Tours", navContact: "Contact", navCta: "Plan your trip",
+    navGallery: "Gallery", navActivities: "Activities", navPrices: "Transportation", navContact: "Contact", navCta: "Plan your trip",
     heroEyebrow: "AUTHENTIC EXPERIENCES IN MOROCCO",
     heroTitle: "Where the desert<br><em>writes your story.</em>",
     heroCopy: "Experience the magic of the Sahara – by 4x4, on camelback or beneath an unforgettable starry sky.",
