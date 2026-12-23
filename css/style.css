@@ -1634,15 +1634,11 @@ html[dir="rtl"] .hamada-detail ul,html[dir="rtl"] .hamada-detail ol{padding-left
 }
 
 
-/* AKTIVITÄTEN-DROPDOWN – sechs Angebote, Öffnen per Klick */
+/* AKTIVITÄTEN-DROPDOWN – Desktop per Hover, Mobilgeräte per Klick */
 .nav-dropdown-activities .nav-submenu-activities{
   grid-template-columns:repeat(6,minmax(0,1fr));
   gap:16px;
   padding:14px 4%;
-}
-.nav-dropdown-activities:hover .nav-submenu-activities,
-.nav-dropdown-activities:focus-within .nav-submenu-activities{
-  display:none;
 }
 .nav-dropdown-activities.open .nav-submenu-activities{
   display:grid;
