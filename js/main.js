@@ -759,9 +759,11 @@ function enableDesktopDropdownHover(dropdown, toggle) {
     }, 300);
   };
 
+  const submenu = dropdown.querySelector(".nav-submenu");
   dropdown.addEventListener("mouseenter", keepOpen);
-  dropdown.querySelector(".nav-submenu")?.addEventListener("mouseenter", keepOpen);
+  submenu?.addEventListener("mouseenter", keepOpen);
   dropdown.addEventListener("mouseleave", closeAfterLeaving);
+  submenu?.addEventListener("mouseleave", closeAfterLeaving);
 }
 
 // Dropdown „Erlebnisse“
