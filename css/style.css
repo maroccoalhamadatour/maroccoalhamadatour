@@ -1632,3 +1632,55 @@ html[dir="rtl"] .hamada-detail ul,html[dir="rtl"] .hamada-detail ol{padding-left
  .hamada-detail{padding:18px 0}
  .hamada-image-label{left:18px;bottom:18px}
 }
+
+
+/* AKTIVITÄTEN-DROPDOWN – sechs Angebote, Öffnen per Klick */
+.nav-dropdown-activities .nav-submenu-activities{
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:16px;
+  padding:14px 4%;
+}
+.nav-dropdown-activities:hover .nav-submenu-activities,
+.nav-dropdown-activities:focus-within .nav-submenu-activities{
+  display:none;
+}
+.nav-dropdown-activities.open .nav-submenu-activities{
+  display:grid;
+}
+.nav-dropdown-activities .nav-submenu-activities a{
+  justify-self:stretch;
+  white-space:normal;
+  line-height:1.45;
+  padding:12px 6px;
+}
+@media(max-width:1000px){
+  .nav-dropdown-activities .nav-submenu-activities{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:8px 18px;
+  }
+}
+@media(max-width:680px){
+  .nav-dropdown-activities .nav-submenu-activities{
+    display:none;
+    grid-template-columns:1fr;
+    gap:0;
+    padding:4px 0;
+  }
+  .nav-dropdown-activities.open .nav-submenu-activities{
+    display:block;
+  }
+  .nav-dropdown-activities .nav-submenu-activities a{
+    display:block;
+    width:100%;
+    padding:10px 0;
+    text-align:center;
+  }
+  .nav-dropdown-activities .nav-submenu-activities a:not(:last-child)::after{
+    content:"";
+    display:block;
+    width:72%;
+    height:1px;
+    margin:13px auto 0;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.58) 22%,rgba(255,255,255,.58) 78%,transparent);
+  }
+}
