@@ -759,21 +759,29 @@ function enableDesktopDropdownHover(dropdown, toggle) {
     toggle.setAttribute("aria-expanded", "true");
   };
 
-  const closeAfterLeaving = () => {
+  const closeMenu = () => {
+    dropdown.classList.remove("open", "dismissed");
+    toggle.setAttribute("aria-expanded", "false");
+  };
+
+  // Beim Verlassen des Hauptbuttons bleibt Zeit, den Mauszeiger
+  // in das darunterliegende, fest positionierte Untermenü zu bewegen.
+  const closeAfterLeaving = (delay = 750) => {
     if (window.matchMedia("(max-width: 680px)").matches) return;
     clearTimeout(closeTimer);
     closeTimer = setTimeout(() => {
-      dropdown.classList.remove("open", "dismissed");
-      toggle.setAttribute("aria-expanded", "false");
-    }, 300);
+      const overDropdown = dropdown.matches(":hover");
+      const overSubmenu = submenu?.matches(":hover");
+      if (!overDropdown && !overSubmenu) closeMenu();
+    }, delay);
   };
 
   window.addEventListener("scroll", positionSubmenu, { passive: true });
   window.addEventListener("resize", positionSubmenu);
   dropdown.addEventListener("mouseenter", keepOpen);
   submenu?.addEventListener("mouseenter", keepOpen);
-  dropdown.addEventListener("mouseleave", closeAfterLeaving);
-  submenu?.addEventListener("mouseleave", closeAfterLeaving);
+  dropdown.addEventListener("mouseleave", () => closeAfterLeaving(750));
+  submenu?.addEventListener("mouseleave", () => closeAfterLeaving(220));
 }
 
 // Dropdown „Erlebnisse“
