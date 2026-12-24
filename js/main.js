@@ -741,10 +741,19 @@ const mainNav = document.getElementById("mainNav");
 // Desktop-Dropdowns: kurze Übergangszeit zwischen Navigation und Untermenü.
 function enableDesktopDropdownHover(dropdown, toggle) {
   let closeTimer = null;
+  const submenu = dropdown.querySelector(".nav-submenu");
+  const header = document.querySelector(".header");
+
+  // Das Untermenü beginnt immer direkt unter dem tatsächlich sichtbaren Header.
+  const positionSubmenu = () => {
+    if (!submenu || !header) return;
+    submenu.style.top = Math.max(0, Math.round(header.getBoundingClientRect().bottom)) + "px";
+  };
 
   const keepOpen = () => {
     if (window.matchMedia("(max-width: 680px)").matches) return;
     clearTimeout(closeTimer);
+    positionSubmenu();
     dropdown.classList.remove("dismissed");
     dropdown.classList.add("open");
     toggle.setAttribute("aria-expanded", "true");
@@ -759,7 +768,8 @@ function enableDesktopDropdownHover(dropdown, toggle) {
     }, 300);
   };
 
-  const submenu = dropdown.querySelector(".nav-submenu");
+  window.addEventListener("scroll", positionSubmenu, { passive: true });
+  window.addEventListener("resize", positionSubmenu);
   dropdown.addEventListener("mouseenter", keepOpen);
   submenu?.addEventListener("mouseenter", keepOpen);
   dropdown.addEventListener("mouseleave", closeAfterLeaving);
