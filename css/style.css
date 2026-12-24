@@ -1025,14 +1025,23 @@ border-bottom:1px solid var(--line)
 .nav-dropdown.active:not(.open) .nav-dropdown-toggle{color:#48534b}
 .nav-dropdown.active:not(.open) .nav-dropdown-toggle::after{transform:scaleX(0)}
 /* Mobile: nach dem Schließen darf der Touch-Hover die Dropdown-Farbe nicht festhalten. */
-.nav-dropdown:not(.open) .nav-dropdown-toggle,
-.nav-dropdown:not(.open) .nav-dropdown-toggle:hover,
-.nav-dropdown:not(.open):hover .nav-dropdown-toggle,
-.nav-dropdown:not(.open):focus-within .nav-dropdown-toggle{
+/* Geschlossene, nicht aktive Dropdowns neutral darstellen.
+   Aktive Hauptpunkte behalten nach Auswahl eines Unterpunkts ihren Unterstrich. */
+.nav-dropdown:not(.open):not(.active) .nav-dropdown-toggle,
+.nav-dropdown:not(.open):not(.active) .nav-dropdown-toggle:hover,
+.nav-dropdown:not(.open):not(.active):hover .nav-dropdown-toggle,
+.nav-dropdown:not(.open):not(.active):focus-within .nav-dropdown-toggle{
   color:#48534b;
 }
-.nav-dropdown:not(.open) .nav-dropdown-toggle::after{
+.nav-dropdown:not(.open):not(.active) .nav-dropdown-toggle::after{
   transform:scaleX(0);
+}
+/* Aktive Dropdown-Hauptpunkte bleiben auch geschlossen sichtbar markiert. */
+.nav-dropdown.active:not(.open) .nav-dropdown-toggle{
+  color:var(--gold);
+}
+.nav-dropdown.active:not(.open) .nav-dropdown-toggle::after{
+  transform:scaleX(1);
 }
 .nav-submenu a{display:block;width:100%;padding:9px 0;font-size:14px;white-space:normal;text-align:center}
 .nav-submenu-camp-group{display:contents}
