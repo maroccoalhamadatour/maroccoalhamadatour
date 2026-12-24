@@ -904,6 +904,14 @@ if (menuToggle && mainNav) {
       if (active) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     });
+
+    const experiencesDropdown = document.getElementById("experiencesDropdown");
+    if (experiencesDropdown) {
+      const experienceSubitemActive = Array.from(
+        experiencesDropdown.querySelectorAll(".nav-submenu a")
+      ).some(link => link.classList.contains("active"));
+      experiencesDropdown.classList.toggle("active", experienceSubitemActive);
+    }
   }
 
   function updateFromScroll() {
