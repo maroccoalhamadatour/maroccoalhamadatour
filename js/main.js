@@ -906,11 +906,13 @@ if (menuToggle && mainNav) {
     });
 
     const experiencesDropdown = document.getElementById("experiencesDropdown");
-    if (experiencesDropdown) {
+    const experiencesToggle = experiencesDropdown?.querySelector(".nav-dropdown-toggle");
+    if (experiencesDropdown && experiencesToggle) {
       const experienceSubitemActive = Array.from(
         experiencesDropdown.querySelectorAll(".nav-submenu a")
       ).some(link => link.classList.contains("active"));
       experiencesDropdown.classList.toggle("active", experienceSubitemActive);
+      experiencesToggle.classList.toggle("active", experienceSubitemActive);
     }
   }
 
@@ -942,6 +944,29 @@ if (menuToggle && mainNav) {
   } else {
     updateFromScroll();
   }
+
+  // Aktive Hauptbereiche auch auf Unterseiten zuverlässig markieren.
+  const activitiesDropdown = document.getElementById("activitiesDropdown");
+  const activitiesToggle = activitiesDropdown?.querySelector(".nav-dropdown-toggle");
+  const currentPage = window.location.pathname.split("/").pop();
+  const activityType = new URLSearchParams(window.location.search).get("typ");
+  if (activitiesDropdown && activitiesToggle &&
+      (currentPage === "aktivitaeten.html" ||
+       (currentPage === "aktivitaet.html" &&
+        ["pferde", "kamel", "quad", "buggy", "jeep", "ktm"].includes(activityType)))) {
+    activitiesDropdown.classList.add("active");
+    activitiesToggle.classList.add("active");
+  }
+
+  // Ein Klick auf einen Erlebnis-Unterpunkt markiert sofort auch den Hauptpunkt.
+  const experiencesDropdown = document.getElementById("experiencesDropdown");
+  const experiencesToggle = experiencesDropdown?.querySelector(".nav-dropdown-toggle");
+  experiencesDropdown?.querySelectorAll(".nav-submenu a").forEach(link => {
+    link.addEventListener("click", () => {
+      experiencesDropdown.classList.add("active");
+      experiencesToggle?.classList.add("active");
+    });
+  });
 })();
 
 // Mobiles Social-Menü: Instagram und YouTube auf-/zuklappen
