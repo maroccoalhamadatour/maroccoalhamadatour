@@ -1024,6 +1024,16 @@ border-bottom:1px solid var(--line)
 .nav-dropdown:not(.open):focus-within .dropdown-arrow{transform:rotate(45deg) translateY(-2px)}
 .nav-dropdown.active:not(.open) .nav-dropdown-toggle{color:#48534b}
 .nav-dropdown.active:not(.open) .nav-dropdown-toggle::after{transform:scaleX(0)}
+/* Mobile: nach dem Schließen darf der Touch-Hover die Dropdown-Farbe nicht festhalten. */
+.nav-dropdown:not(.open) .nav-dropdown-toggle,
+.nav-dropdown:not(.open) .nav-dropdown-toggle:hover,
+.nav-dropdown:not(.open):hover .nav-dropdown-toggle,
+.nav-dropdown:not(.open):focus-within .nav-dropdown-toggle{
+  color:#48534b;
+}
+.nav-dropdown:not(.open) .nav-dropdown-toggle::after{
+  transform:scaleX(0);
+}
 .nav-submenu a{display:block;width:100%;padding:9px 0;font-size:14px;white-space:normal;text-align:center}
 .nav-submenu-camp-group{display:contents}
 .nav-submenu a:first-child::after{content:"";display:block;width:72%;height:1px;margin:15px auto 2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.58) 22%,rgba(255,255,255,.58) 78%,transparent)}
