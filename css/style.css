@@ -583,7 +583,7 @@ margin:28px auto 0
 }
 .gallery-actions[hidden],
 .gallery-actions button[hidden]{display:none!important}
-.gallery-more,.gallery-all{
+.gallery-more,.gallery-all,.gallery-less{
 min-height:44px;
 padding:0 24px;
 border:1px solid var(--gold);
@@ -606,7 +606,7 @@ background:var(--gold);
 border-color:var(--gold);
 color:var(--ink)
 }
-.gallery-all:hover{
+.gallery-all:hover,.gallery-less:hover{
 background:var(--ink);
 border-color:var(--ink);
 color:#fff
