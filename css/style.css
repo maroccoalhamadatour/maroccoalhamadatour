@@ -128,6 +128,8 @@ transform:scaleX(1)
 .nav-dropdown-toggle::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:center;transition:transform .3s ease}
 .nav-dropdown.active .nav-dropdown-toggle{color:var(--gold)}
 .nav-dropdown.active .nav-dropdown-toggle::after{transform:scaleX(1)}
+.nav-dropdown-toggle.active::after{transform:scaleX(1)}
+.nav-dropdown-toggle.active{color:var(--gold)}
 .nav-dropdown-toggle{position:relative;border:0;background:transparent;padding:0;font:600 16px var(--sans);color:#48534b;cursor:pointer}
 .nav-dropdown-toggle:hover,.nav-dropdown.open .nav-dropdown-toggle{color:var(--gold)}
 .dropdown-arrow{display:inline-block;width:9px;height:9px;margin-left:9px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:rotate(45deg) translateY(-2px);transform-origin:center;transition:transform .2s ease}
