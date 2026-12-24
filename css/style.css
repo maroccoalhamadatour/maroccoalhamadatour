@@ -1637,8 +1637,8 @@ html[dir="rtl"] .hamada-detail ul,html[dir="rtl"] .hamada-detail ol{padding-left
 /* AKTIVITÄTEN-DROPDOWN – Desktop per Hover, Mobilgeräte per Klick */
 .nav-dropdown-activities .nav-submenu-activities{
   grid-template-columns:repeat(6,minmax(0,1fr));
-  gap:16px;
-  padding:14px 4%;
+  gap:0;
+  padding:9px max(24px,calc((100vw - 900px)/2));
 }
 .nav-dropdown-activities.open .nav-submenu-activities{
   display:grid;
