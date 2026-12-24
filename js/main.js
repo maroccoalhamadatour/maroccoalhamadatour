@@ -82,7 +82,7 @@ const translations = {
     galleryLabel: "MOMENTE IN MAROKKO",
     galleryTitle: "Die Schönheit <em>entdecken.</em>",
     gallerySub: "Ein kleiner Vorgeschmack auf das, was dich erwartet.",
-    galleryMore: "Mehr anzeigen", galleryAll: "Alle anzeigen",
+    galleryMore: "Mehr anzeigen", galleryAll: "Alle anzeigen", galleryLess: "Weniger anzeigen",
     contactLabel: "DEIN NÄCHSTES ABENTEUER",
     contactTitle: "Bereit für<br><em>Marokko?</em>",
     contactCopy: "Erzähl uns von deinen Plänen. Sende uns eine Anfrage und lass uns gemeinsam deine Reiseidee besprechen.",
@@ -206,7 +206,7 @@ const translations = {
     galleryLabel: "MOMENTS IN MOROCCO",
     galleryTitle: "Discover the <em>beauty.</em>",
     gallerySub: "A little preview of what awaits you.",
-    galleryMore: "Show more", galleryAll: "Show all",
+    galleryMore: "Show more", galleryAll: "Show all", galleryLess: "Show less",
     contactLabel: "YOUR NEXT ADVENTURE",
     contactTitle: "Ready for<br><em>Morocco?</em>",
     contactCopy: "Tell us about your plans. Send us an enquiry and let's discuss your travel idea together.",
@@ -330,7 +330,7 @@ const translations = {
     galleryLabel: "MOMENTS AU MAROC",
     galleryTitle: "Découvrez la <em>beauté.</em>",
     gallerySub: "Un petit aperçu de ce qui vous attend.",
-    galleryMore: "Afficher plus", galleryAll: "Tout afficher",
+    galleryMore: "Afficher plus", galleryAll: "Tout afficher", galleryLess: "Afficher moins",
     contactLabel: "VOTRE PROCHAINE AVENTURE",
     contactTitle: "Prêt pour<br><em>le Maroc ?</em>",
     contactCopy: "Parlez-nous de vos projets. Envoyez-nous une demande.",
@@ -454,7 +454,7 @@ const translations = {
     galleryLabel: "MOMENTOS EN MARRUECOS",
     galleryTitle: "Descubre la <em>belleza.</em>",
     gallerySub: "Un pequeño adelanto de lo que te espera.",
-    galleryMore: "Mostrar más", galleryAll: "Mostrar todo",
+    galleryMore: "Mostrar más", galleryAll: "Mostrar todo", galleryLess: "Mostrar menos",
     contactLabel: "TU PRÓXIMA AVENTURA",
     contactTitle: "¿Listo para<br><em>Marruecos?</em>",
     contactCopy: "Cuéntanos tus planes. Envíanos una consulta.",
@@ -578,7 +578,7 @@ const translations = {
     galleryLabel: "لحظات في المغرب",
     galleryTitle: "اكتشف <em>الجمال.</em>",
     gallerySub: "لمحة صغيرة عمّا ينتظرك.",
-    galleryMore: "عرض المزيد", galleryAll: "عرض الكل",
+    galleryMore: "عرض المزيد", galleryAll: "عرض الكل", galleryLess: "عرض أقل",
     contactLabel: "مغامرتك القادمة",
     contactTitle: "هل أنت مستعد<br><em>للمغرب؟</em>",
     contactCopy: "أخبرنا عن خططك وأرسل استفسارك.",
@@ -1312,12 +1312,23 @@ if ("IntersectionObserver" in window) {
     galleryButtons.push(button);
   });
 
+  const galleryControlLabels = {
+    de: { all: "Alle anzeigen", less: "Weniger anzeigen" },
+    en: { all: "Show all", less: "Show less" },
+    fr: { all: "Tout afficher", less: "Afficher moins" },
+    es: { all: "Mostrar todo", less: "Mostrar menos" },
+    ar: { all: "عرض الكل", less: "عرض أقل" }
+  };
+
   function updateGalleryControls() {
     if (!galleryActions || !moreButton || !allButton) return;
     const hasMore = visibleCount < photos.length;
-    galleryActions.hidden = !hasMore;
+    const lang = languageSelect?.value || "de";
+    const labels = galleryControlLabels[lang] || galleryControlLabels.de;
+    galleryActions.hidden = false;
     moreButton.hidden = !hasMore;
-    allButton.hidden = !hasMore;
+    allButton.hidden = false;
+    allButton.textContent = hasMore ? labels.all : labels.less;
   }
 
   function revealPhotos(count) {
@@ -1329,7 +1340,14 @@ if ("IntersectionObserver" in window) {
   }
 
   moreButton?.addEventListener("click", () => revealPhotos(visibleCount + batchSize));
-  allButton?.addEventListener("click", () => revealPhotos(photos.length));
+  allButton?.addEventListener("click", () => {
+    if (visibleCount < photos.length) {
+      revealPhotos(photos.length);
+    } else {
+      revealPhotos(initialVisible);
+    }
+  });
+  languageSelect?.addEventListener("change", updateGalleryControls);
   updateGalleryControls();
 
   function showPhoto() {
