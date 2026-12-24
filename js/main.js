@@ -932,8 +932,15 @@ if (menuToggle && mainNav) {
       const experienceSubitemActive = Array.from(
         experiencesDropdown.querySelectorAll(".nav-submenu a")
       ).some(link => link.classList.contains("active"));
-      experiencesDropdown.classList.toggle("active", experienceSubitemActive);
-      experiencesToggle.classList.toggle("active", experienceSubitemActive);
+      const currentPage = window.location.pathname.split("/").pop() || "index.html";
+      const currentHash = window.location.hash.slice(1);
+      const experiencePageActive =
+        currentPage === "camp.html" ||
+        ((currentPage === "index.html") &&
+          ["experiences", "hamada-expedition", "sahara-trekking"].includes(currentHash));
+      const experiencesActive = experienceSubitemActive || experiencePageActive;
+      experiencesDropdown.classList.toggle("active", experiencesActive);
+      experiencesToggle.classList.toggle("active", experiencesActive);
     }
   }
 
