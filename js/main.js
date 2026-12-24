@@ -7,7 +7,7 @@ const translations = {
     topline: "Dein Abenteuer beginnt in Marokko",
     navHome: "Start", navTours: "Erlebnisse", navAbout: "Über uns",
     navFindAdventure: "Finde dein Abenteuer", navHamada: "The Hamada Tour", navSaharaTrekking: "Sahara-Trekking",
-    navGallery: "Galerie", navActivities: "Aktivitäten", navActHorse: "Reiten", navActCamel: "Kamelreiten", navActQuad: "Quadfahren", navActBuggy: "Buggyfahren", navActJeep: "Jeep 4×4", navActKtm: "KTM-Motorräder", navPrices: "Transport", navPrivateCarTransfer: "Privater Autotransfer", navTaxiTransfer: "Taxi-Transfer", navContact: "Kontakt", navCta: "Reiseanfrage senden",
+    navGallery: "Galerie", navActivities: "Aktivitäten", navActHorse: "Reiten", navActCamel: "Kamelreiten", navActQuad: "Quadfahren", navActBuggy: "Buggyfahren", navActJeep: "Jeep 4×4", navActKtm: "KTM-Motorräder", navPrices: "Transport", navContact: "Kontakt", navCta: "Reiseanfrage senden",
     heroEyebrow: "AUTHENTISCHE ERLEBNISSE IN MAROKKO",
     heroTitle: "Wo die Wüste<br><em>deine Geschichte</em><br>schreibt.",
     heroCopy: "Erlebe die Magie der Sahara – auf vier Rädern, auf dem Rücken eines Kamels oder unter einem unvergesslichen Sternenhimmel.",
@@ -130,7 +130,7 @@ const translations = {
     topline: "Your adventure begins in Morocco",
     navHome: "Home", navTours: "Experiences", navAbout: "About us",
     navFindAdventure: "Find Your Adventure", navHamada: "The Hamada Tour", navSaharaTrekking: "Sahara Trekking",
-    navGallery: "Gallery", navActivities: "Activities", navActHorse: "Horse riding", navActCamel: "Camel rides", navActQuad: "Quad biking", navActBuggy: "Buggy driving", navActJeep: "Jeep 4×4", navActKtm: "KTM motorcycles", navPrices: "Transportation", navPrivateCarTransfer: "Private car transfer", navTaxiTransfer: "Taxi transfer", navContact: "Contact", navCta: "Plan your trip",
+    navGallery: "Gallery", navActivities: "Activities", navActHorse: "Horse riding", navActCamel: "Camel rides", navActQuad: "Quad biking", navActBuggy: "Buggy driving", navActJeep: "Jeep 4×4", navActKtm: "KTM motorcycles", navPrices: "Transportation", navContact: "Contact", navCta: "Plan your trip",
     heroEyebrow: "AUTHENTIC EXPERIENCES IN MOROCCO",
     heroTitle: "Where the desert<br><em>writes your story.</em>",
     heroCopy: "Experience the magic of the Sahara – by 4x4, on camelback or beneath an unforgettable starry sky.",
@@ -253,7 +253,7 @@ const translations = {
     topline: "Votre aventure commence au Maroc",
     navHome: "Accueil", navTours: "Expériences", navAbout: "À propos",
     navFindAdventure: "Trouvez votre aventure", navHamada: "The Hamada Tour", navSaharaTrekking: "Trekking au Sahara",
-    navGallery: "Galerie", navActivities: "Activités", navActHorse: "Équitation", navActCamel: "Balades à dos de chameau", navActQuad: "Quad", navActBuggy: "Buggy", navActJeep: "Jeep 4×4", navActKtm: "Motos KTM", navPrices: "Transport", navPrivateCarTransfer: "Transfert privé en voiture", navTaxiTransfer: "Transfert en taxi", navContact: "Contact", navCta: "Demande de voyage",
+    navGallery: "Galerie", navActivities: "Activités", navActHorse: "Équitation", navActCamel: "Balades à dos de chameau", navActQuad: "Quad", navActBuggy: "Buggy", navActJeep: "Jeep 4×4", navActKtm: "Motos KTM", navPrices: "Transport", navContact: "Contact", navCta: "Demande de voyage",
     heroEyebrow: "EXPÉRIENCES AUTHENTIQUES AU MAROC",
     heroTitle: "Là où le désert<br><em>écrit votre histoire.</em>",
     heroCopy: "Découvrez la magie du Sahara en 4x4, à dos de chameau ou sous un ciel étoilé.",
@@ -376,7 +376,7 @@ const translations = {
     topline: "Tu aventura comienza en Marruecos",
     navHome: "Inicio", navTours: "Experiencias", navAbout: "Sobre nosotros",
     navFindAdventure: "Encuentra tu aventura", navHamada: "The Hamada Tour", navSaharaTrekking: "Senderismo por el Sáhara",
-    navGallery: "Galería", navActivities: "Actividades", navActHorse: "Paseos a caballo", navActCamel: "Paseos en camello", navActQuad: "Rutas en quad", navActBuggy: "Buggy", navActJeep: "Jeep 4×4", navActKtm: "Motos KTM", navPrices: "Transporte", navPrivateCarTransfer: "Traslado privado en coche", navTaxiTransfer: "Traslado en taxi", navContact: "Contacto", navCta: "Solicitar viaje",
+    navGallery: "Galería", navActivities: "Actividades", navActHorse: "Paseos a caballo", navActCamel: "Paseos en camello", navActQuad: "Rutas en quad", navActBuggy: "Buggy", navActJeep: "Jeep 4×4", navActKtm: "Motos KTM", navPrices: "Transporte", navContact: "Contacto", navCta: "Solicitar viaje",
     heroEyebrow: "EXPERIENCIAS AUTÉNTICAS EN MARRUECOS",
     heroTitle: "Donde el desierto<br><em>escribe tu historia.</em>",
     heroCopy: "Vive la magia del Sáhara en 4x4, a lomos de un camello o bajo un cielo estrellado.",
@@ -499,7 +499,7 @@ const translations = {
     topline: "مغامرتك تبدأ في المغرب",
     navHome: "الرئيسية", navTours: "التجارب", navAbout: "من نحن",
     navFindAdventure: "اكتشف مغامرتك", navHamada: "The Hamada Tour", navSaharaTrekking: "رحلات المشي في الصحراء",
-    navGallery: "معرض الصور", navActivities: "الأنشطة", navActHorse: "ركوب الخيل", navActCamel: "ركوب الجمال", navActQuad: "جولات الكواد", navActBuggy: "قيادة الباغي", navActJeep: "جيب 4×4", navActKtm: "دراجات KTM", navPrices: "النقل", navPrivateCarTransfer: "نقل خاص بالسيارة", navTaxiTransfer: "نقل بسيارة أجرة", navContact: "اتصل بنا", navCta: "إرسال طلب الرحلة",
+    navGallery: "معرض الصور", navActivities: "الأنشطة", navActHorse: "ركوب الخيل", navActCamel: "ركوب الجمال", navActQuad: "جولات الكواد", navActBuggy: "قيادة الباغي", navActJeep: "جيب 4×4", navActKtm: "دراجات KTM", navPrices: "النقل", navContact: "اتصل بنا", navCta: "إرسال طلب الرحلة",
     heroEyebrow: "تجارب أصيلة في المغرب",
     heroTitle: "حيث تكتب الصحراء<br><em>قصتك الخاصة.</em>",
     heroCopy: "اكتشف سحر الصحراء الكبرى بسيارة الدفع الرباعي أو على ظهر الجمل أو تحت سماء مرصعة بالنجوم.",
@@ -809,38 +809,6 @@ if (experiencesDropdown && experiencesToggle) {
   });
 }
 
-// Dropdown „Transport“ – gleiches Verhalten wie Erlebnisse und Aktivitäten.
-const transportDropdown = document.getElementById("transportDropdown");
-const transportToggle = transportDropdown?.querySelector(".nav-dropdown-toggle");
-if (transportDropdown && transportToggle) {
-  transportToggle.addEventListener("click", () => {
-    if (window.matchMedia("(max-width: 680px)").matches) {
-      const open = transportDropdown.classList.toggle("open");
-      transportDropdown.classList.remove("dismissed");
-      transportToggle.setAttribute("aria-expanded", String(open));
-    }
-  });
-
-  transportDropdown.querySelectorAll(".nav-submenu a").forEach(link => {
-    link.addEventListener("click", () => {
-      transportDropdown.classList.remove("open");
-      transportDropdown.classList.add("dismissed");
-      transportToggle.setAttribute("aria-expanded", "false");
-      transportDropdown.classList.add("active");
-      transportToggle.classList.add("active");
-    });
-  });
-
-  enableDesktopDropdownHover(transportDropdown, transportToggle);
-
-  document.addEventListener("click", event => {
-    if (!transportDropdown.contains(event.target)) {
-      transportDropdown.classList.remove("open", "dismissed");
-      transportToggle.setAttribute("aria-expanded", "false");
-    }
-  });
-}
-
 // Dropdown „Aktivitäten“ – Desktop per Hover, Mobilgeräte per Klick.
 const activitiesDropdown = document.getElementById("activitiesDropdown");
 const activitiesToggle = activitiesDropdown?.querySelector(".nav-dropdown-toggle");
@@ -894,8 +862,6 @@ if (menuToggle && mainNav) {
       }
       if (activitiesDropdown) activitiesDropdown.classList.remove("open");
       if (activitiesToggle) activitiesToggle.setAttribute("aria-expanded", "false");
-      if (transportDropdown) transportDropdown.classList.remove("open", "dismissed");
-      if (transportToggle) transportToggle.setAttribute("aria-expanded", "false");
     });
   });
 }
@@ -990,14 +956,6 @@ if (menuToggle && mainNav) {
         ["pferde", "kamel", "quad", "buggy", "jeep", "ktm"].includes(activityType)))) {
     activitiesDropdown.classList.add("active");
     activitiesToggle.classList.add("active");
-  }
-
-  // Transport-Dropdown auf der Startseite und bei Transfer-Zielpunkten markieren.
-  const transportDropdown = document.getElementById("transportDropdown");
-  const transportToggle = transportDropdown?.querySelector(".nav-dropdown-toggle");
-  if (transportDropdown && transportToggle && ["private-car-transfer", "taxi-transfer"].includes(window.location.hash.slice(1))) {
-    transportDropdown.classList.add("active");
-    transportToggle.classList.add("active");
   }
 
   // Ein Klick auf einen Erlebnis-Unterpunkt markiert sofort auch den Hauptpunkt.
