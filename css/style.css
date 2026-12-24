@@ -1688,3 +1688,163 @@ html[dir="rtl"] .hamada-detail ul,html[dir="rtl"] .hamada-detail ol{padding-left
     background:linear-gradient(90deg,transparent,rgba(255,255,255,.58) 22%,rgba(255,255,255,.58) 78%,transparent);
   }
 }
+
+
+/* TRANSPORT – ZWEI GLEICHWERTIGE PREMIUM-ANGEBOTE */
+.pricing{
+  background:#f5f1e8;
+  padding-top:108px;
+  padding-bottom:104px;
+}
+.pricing .section-heading{margin-bottom:44px}
+.pricing-eyebrow{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  color:#9a7848;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:2.4px;
+}
+.pricing-eyebrow:after{
+  content:"";
+  display:inline-block;
+  width:42px;
+  height:1px;
+  background:#c69a55;
+}
+.pricing .price-grid{
+  width:100%;
+  max-width:1120px;
+  margin:0 auto;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:28px;
+}
+.pricing .price-card{
+  min-width:0;
+  min-height:510px;
+  height:100%;
+  padding:28px 30px 26px;
+  display:flex;
+  flex-direction:column;
+}
+.pricing .price-card-top{
+  min-height:34px;
+  padding-bottom:14px;
+}
+.pricing .price-number{
+  display:inline-flex;
+  align-items:center;
+  padding:6px 11px;
+  border:1px solid rgba(198,154,85,.48);
+  border-radius:30px;
+  font:700 9px var(--sans);
+  letter-spacing:1.5px;
+}
+.pricing .price-category{font-size:10px;letter-spacing:1.7px}
+.pricing .price-photo{
+  height:220px;
+  flex:0 0 220px;
+  margin:18px -30px 24px;
+  background-size:cover;
+  background-position:center;
+}
+.pricing .price-card h3{
+  max-width:none;
+  font-size:clamp(23px,2.4vw,29px);
+  margin-bottom:12px;
+}
+.pricing .price-description{
+  min-height:66px;
+  margin-bottom:20px;
+  font-size:14px;
+  line-height:1.8;
+}
+.pricing .price-amount{gap:12px;padding-top:12px}
+.pricing .price-amount strong{
+  font-size:42px;
+  font-weight:600;
+}
+.pricing .price-amount span{font-size:13px}
+.pricing .price-link{
+  min-height:48px;
+  margin-top:22px;
+  padding:0 17px;
+  border:1px solid #b99862;
+  border-radius:30px;
+  font-size:12px;
+  letter-spacing:.3px;
+  transition:background .25s ease,color .25s ease,border-color .25s ease;
+}
+.pricing .price-link span{font-size:17px}
+.pricing .price-link:hover{background:#d7b879;color:#17251f;border-color:#d7b879}
+.pricing .price-featured{
+  transform:none;
+  background:#17251f;
+  border-color:#17251f;
+}
+.pricing .price-featured:hover{transform:translateY(-5px)}
+.pricing .price-featured .price-link{
+  color:#f0d7ad;
+  border-color:#c69a55;
+}
+.pricing .price-featured .price-link:hover{background:#d7b879;color:#17251f}
+.pricing .price-transfer:not(.price-featured) .price-link{
+  color:#17251f;
+  border-color:#9c7945;
+}
+.pricing .price-transfer:not(.price-featured) .price-link:hover{
+  background:#17251f;
+  color:#fff;
+  border-color:#17251f;
+}
+.pricing-cta{
+  max-width:1120px;
+  margin:38px auto 0;
+  padding-top:25px;
+  border-top:1px solid rgba(23,37,31,.16);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+.pricing-cta h3{
+  margin:0 0 7px;
+  font:600 21px/1.35 var(--serif);
+  color:#17251f;
+}
+.pricing-cta p{margin:0;color:#716f65;font-size:13px;line-height:1.7}
+.pricing-cta-link{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  gap:24px;
+  padding:14px 19px;
+  border:1px solid #b99862;
+  border-radius:30px;
+  color:#17251f;
+  font-size:12px;
+  font-weight:700;
+  transition:background .25s ease,color .25s ease;
+}
+.pricing-cta-link b{color:#a47b3f;font-size:17px}
+.pricing-cta-link:hover{background:#17251f;color:#fff}
+.pricing-cta-link:hover b{color:#f0d7ad}
+@media(max-width:900px){
+  .pricing .price-grid{gap:18px}
+  .pricing .price-card{padding:24px;min-height:500px}
+  .pricing .price-photo{margin:18px -24px 22px;height:200px;flex-basis:200px}
+}
+@media(max-width:680px){
+  .pricing{padding-top:72px;padding-bottom:76px}
+  .pricing .section-heading{margin-bottom:30px}
+  .pricing .price-grid{grid-template-columns:1fr;gap:18px}
+  .pricing .price-card{min-height:0;padding:23px}
+  .pricing .price-photo{height:195px;flex-basis:195px;margin:17px -23px 21px}
+  .pricing .price-description{min-height:0}
+  .pricing .price-amount strong{font-size:38px}
+  .pricing-cta{margin-top:30px;align-items:flex-start;flex-direction:column;gap:17px}
+}
+html[dir="rtl"] .pricing-eyebrow{flex-direction:row-reverse}
+html[dir="rtl"] .pricing-cta{direction:rtl}
