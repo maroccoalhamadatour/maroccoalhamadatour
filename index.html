@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261224-camp-inline">
-<script src="js/main.js?v=20261224-dropdown-hover-fix" defer></script>
+<link rel="stylesheet" href="css/style.css?v=20261224-transport-dropdown">
+<script src="js/main.js?v=20261224-transport-dropdown" defer></script>
 </head>
 
 <body>
@@ -56,7 +56,13 @@
     <a href="aktivitaet.html?typ=ktm" data-i18n="navActKtm">KTM-Motorräder</a>
   </div>
 </div>
-<a href="#prices" data-i18n="navPrices">Touren</a>
+<div class="nav-dropdown nav-dropdown-transport" id="transportDropdown">
+  <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="transportSubmenu"><span data-i18n="navPrices">Transport</span><span class="dropdown-arrow" aria-hidden="true"></span></button>
+  <div class="nav-submenu nav-submenu-transport" id="transportSubmenu">
+    <a href="#private-car-transfer" data-i18n="navPrivateCarTransfer">Privater Autotransfer</a>
+    <a href="#taxi-transfer" data-i18n="navTaxiTransfer">Taxi-Transfer</a>
+  </div>
+</div>
 <a href="#about" data-i18n="navAbout">Über uns</a>
 <a href="#gallery" data-i18n="navGallery">Galerie</a>
 <a href="#reviews" data-review-i18n="nav">Bewertungen</a>
@@ -342,7 +348,7 @@ Kleine und große Momente, die Marokko unvergesslich machen.
     
     
   
-<article class="price-card price-featured price-transfer">
+<article class="price-card price-featured price-transfer" id="private-car-transfer">
       <div class="price-card-top"><span class="price-number">06</span><span class="price-category" data-i18n="priceUnitVehicle">PRO FAHRZEUG</span></div>
       <div class="price-photo photo-private-transfer" role="img" aria-label="Geländewagen in der Sahara"></div>
       <h3 data-i18n="priceTransferTitle">Private Car Transfer</h3>
@@ -350,7 +356,7 @@ Kleine und große Momente, die Marokko unvergesslich machen.
       <div class="price-amount"><strong>150 €</strong><span data-i18n="priceOneWay">einfache Fahrt</span></div>
       <a href="#contact" class="price-link" data-i18n="priceAsk">Transfer anfragen <span>↗</span></a>
     </article>
-<article class="price-card price-transfer">
+<article class="price-card price-transfer" id="taxi-transfer">
       <div class="price-card-top"><span class="price-number">07</span><span class="price-category" data-i18n="priceUnitVehicle">PRO FAHRZEUG</span></div>
       <div class="price-photo photo-taxi-transfer" role="img" aria-label="Taxi-Transfer von Errachidia nach Merzouga"></div>
       <h3 data-i18n="priceTaxiTitle">Taxi-Transfer</h3>
