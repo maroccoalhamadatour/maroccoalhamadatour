@@ -6,7 +6,7 @@ const translations = {
   de: {
     topline: "Dein Abenteuer beginnt in Marokko",
     navHome: "Start", navTours: "Erlebnisse", navAbout: "Über uns",
-    navFindAdventure: "Finde dein Abenteuer", navHamada: "The Hamada Tour", navSaharaTrekking: "Sahara-Trekking & Camping-Abenteuer",
+    navFindAdventure: "Finde dein Abenteuer", navHamada: "The Hamada Tour", navSaharaTrekking: "Sahara-Trekking",
     navGallery: "Galerie", navActivities: "Aktivitäten", navActHorse: "Reiten", navActCamel: "Kamelreiten", navActQuad: "Quadfahren", navActBuggy: "Buggyfahren", navActJeep: "Jeep 4×4", navActKtm: "KTM-Motorräder", navPrices: "Transport", navContact: "Kontakt", navCta: "Reiseanfrage senden",
     heroEyebrow: "AUTHENTISCHE ERLEBNISSE IN MAROKKO",
     heroTitle: "Wo die Wüste<br><em>deine Geschichte</em><br>schreibt.",
@@ -129,7 +129,7 @@ const translations = {
   en: {
     topline: "Your adventure begins in Morocco",
     navHome: "Home", navTours: "Experiences", navAbout: "About us",
-    navFindAdventure: "Find Your Adventure", navHamada: "The Hamada Tour", navSaharaTrekking: "Sahara Trekking & Camping Adventure",
+    navFindAdventure: "Find Your Adventure", navHamada: "The Hamada Tour", navSaharaTrekking: "Sahara Trekking",
     navGallery: "Gallery", navActivities: "Activities", navActHorse: "Horse riding", navActCamel: "Camel rides", navActQuad: "Quad biking", navActBuggy: "Buggy driving", navActJeep: "Jeep 4×4", navActKtm: "KTM motorcycles", navPrices: "Transportation", navContact: "Contact", navCta: "Plan your trip",
     heroEyebrow: "AUTHENTIC EXPERIENCES IN MOROCCO",
     heroTitle: "Where the desert<br><em>writes your story.</em>",
@@ -252,7 +252,7 @@ const translations = {
   fr: {
     topline: "Votre aventure commence au Maroc",
     navHome: "Accueil", navTours: "Expériences", navAbout: "À propos",
-    navFindAdventure: "Trouvez votre aventure", navHamada: "The Hamada Tour", navSaharaTrekking: "Trekking dans le Sahara & aventure en bivouac",
+    navFindAdventure: "Trouvez votre aventure", navHamada: "The Hamada Tour", navSaharaTrekking: "Trekking au Sahara",
     navGallery: "Galerie", navActivities: "Activités", navActHorse: "Équitation", navActCamel: "Balades à dos de chameau", navActQuad: "Quad", navActBuggy: "Buggy", navActJeep: "Jeep 4×4", navActKtm: "Motos KTM", navPrices: "Transport", navContact: "Contact", navCta: "Demande de voyage",
     heroEyebrow: "EXPÉRIENCES AUTHENTIQUES AU MAROC",
     heroTitle: "Là où le désert<br><em>écrit votre histoire.</em>",
@@ -375,7 +375,7 @@ const translations = {
   es: {
     topline: "Tu aventura comienza en Marruecos",
     navHome: "Inicio", navTours: "Experiencias", navAbout: "Sobre nosotros",
-    navFindAdventure: "Encuentra tu aventura", navHamada: "The Hamada Tour", navSaharaTrekking: "Trekking por el Sáhara y aventura de campamento",
+    navFindAdventure: "Encuentra tu aventura", navHamada: "The Hamada Tour", navSaharaTrekking: "Senderismo por el Sáhara",
     navGallery: "Galería", navActivities: "Actividades", navActHorse: "Paseos a caballo", navActCamel: "Paseos en camello", navActQuad: "Rutas en quad", navActBuggy: "Buggy", navActJeep: "Jeep 4×4", navActKtm: "Motos KTM", navPrices: "Transporte", navContact: "Contacto", navCta: "Solicitar viaje",
     heroEyebrow: "EXPERIENCIAS AUTÉNTICAS EN MARRUECOS",
     heroTitle: "Donde el desierto<br><em>escribe tu historia.</em>",
@@ -498,7 +498,7 @@ const translations = {
   ar: {
     topline: "مغامرتك تبدأ في المغرب",
     navHome: "الرئيسية", navTours: "التجارب", navAbout: "من نحن",
-    navFindAdventure: "اكتشف مغامرتك", navHamada: "The Hamada Tour", navSaharaTrekking: "رحلات المشي والتخييم في الصحراء الكبرى",
+    navFindAdventure: "اكتشف مغامرتك", navHamada: "The Hamada Tour", navSaharaTrekking: "رحلات المشي في الصحراء",
     navGallery: "معرض الصور", navActivities: "الأنشطة", navActHorse: "ركوب الخيل", navActCamel: "ركوب الجمال", navActQuad: "جولات الكواد", navActBuggy: "قيادة الباغي", navActJeep: "جيب 4×4", navActKtm: "دراجات KTM", navPrices: "النقل", navContact: "اتصل بنا", navCta: "إرسال طلب الرحلة",
     heroEyebrow: "تجارب أصيلة في المغرب",
     heroTitle: "حيث تكتب الصحراء<br><em>قصتك الخاصة.</em>",
