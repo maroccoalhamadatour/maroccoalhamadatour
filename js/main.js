@@ -82,6 +82,7 @@ const translations = {
     galleryLabel: "MOMENTE IN MAROKKO",
     galleryTitle: "Die Schönheit <em>entdecken.</em>",
     gallerySub: "Ein kleiner Vorgeschmack auf das, was dich erwartet.",
+    galleryMore: "Mehr anzeigen", galleryAll: "Alle anzeigen",
     contactLabel: "DEIN NÄCHSTES ABENTEUER",
     contactTitle: "Bereit für<br><em>Marokko?</em>",
     contactCopy: "Erzähl uns von deinen Plänen. Sende uns eine Anfrage und lass uns gemeinsam deine Reiseidee besprechen.",
@@ -205,6 +206,7 @@ const translations = {
     galleryLabel: "MOMENTS IN MOROCCO",
     galleryTitle: "Discover the <em>beauty.</em>",
     gallerySub: "A little preview of what awaits you.",
+    galleryMore: "Show more", galleryAll: "Show all",
     contactLabel: "YOUR NEXT ADVENTURE",
     contactTitle: "Ready for<br><em>Morocco?</em>",
     contactCopy: "Tell us about your plans. Send us an enquiry and let's discuss your travel idea together.",
@@ -328,6 +330,7 @@ const translations = {
     galleryLabel: "MOMENTS AU MAROC",
     galleryTitle: "Découvrez la <em>beauté.</em>",
     gallerySub: "Un petit aperçu de ce qui vous attend.",
+    galleryMore: "Afficher plus", galleryAll: "Tout afficher",
     contactLabel: "VOTRE PROCHAINE AVENTURE",
     contactTitle: "Prêt pour<br><em>le Maroc ?</em>",
     contactCopy: "Parlez-nous de vos projets. Envoyez-nous une demande.",
@@ -451,6 +454,7 @@ const translations = {
     galleryLabel: "MOMENTOS EN MARRUECOS",
     galleryTitle: "Descubre la <em>belleza.</em>",
     gallerySub: "Un pequeño adelanto de lo que te espera.",
+    galleryMore: "Mostrar más", galleryAll: "Mostrar todo",
     contactLabel: "TU PRÓXIMA AVENTURA",
     contactTitle: "¿Listo para<br><em>Marruecos?</em>",
     contactCopy: "Cuéntanos tus planes. Envíanos una consulta.",
@@ -574,6 +578,7 @@ const translations = {
     galleryLabel: "لحظات في المغرب",
     galleryTitle: "اكتشف <em>الجمال.</em>",
     gallerySub: "لمحة صغيرة عمّا ينتظرك.",
+    galleryMore: "عرض المزيد", galleryAll: "عرض الكل",
     contactLabel: "مغامرتك القادمة",
     contactTitle: "هل أنت مستعد<br><em>للمغرب؟</em>",
     contactCopy: "أخبرنا عن خططك وأرسل استفسارك.",
@@ -1276,17 +1281,25 @@ if ("IntersectionObserver" in window) {
   if (!grid || !lightbox || !largeImage || !counter) return;
 
   let currentPhoto = 0;
+  const initialVisible = 8;
+  const batchSize = 8;
+  let visibleCount = Math.min(initialVisible, photos.length);
+  const galleryButtons = [];
+  const galleryActions = document.getElementById("galleryActions");
+  const moreButton = document.getElementById("galleryMore");
+  const allButton = document.getElementById("galleryAll");
 
   photos.forEach((filename, index) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "gallery-tile";
     button.setAttribute("aria-label", `Foto ${index + 1} groß anzeigen`);
+    button.hidden = index >= visibleCount;
 
     const img = document.createElement("img");
     img.src = "images/" + encodeURIComponent(filename);
     img.alt = `Morocco Al Hamada Tour – Sahara-Foto ${index + 1}`;
-    img.loading = index < 8 ? "eager" : "lazy";
+    img.loading = index < initialVisible ? "eager" : "lazy";
     img.decoding = "async";
     button.appendChild(img);
 
@@ -1296,7 +1309,28 @@ if ("IntersectionObserver" in window) {
       lightbox.showModal();
     });
     grid.appendChild(button);
+    galleryButtons.push(button);
   });
+
+  function updateGalleryControls() {
+    if (!galleryActions || !moreButton || !allButton) return;
+    const hasMore = visibleCount < photos.length;
+    galleryActions.hidden = !hasMore;
+    moreButton.hidden = !hasMore;
+    allButton.hidden = !hasMore;
+  }
+
+  function revealPhotos(count) {
+    visibleCount = Math.min(count, photos.length);
+    galleryButtons.forEach((button, index) => {
+      button.hidden = index >= visibleCount;
+    });
+    updateGalleryControls();
+  }
+
+  moreButton?.addEventListener("click", () => revealPhotos(visibleCount + batchSize));
+  allButton?.addEventListener("click", () => revealPhotos(photos.length));
+  updateGalleryControls();
 
   function showPhoto() {
     largeImage.src = "images/" + encodeURIComponent(photos[currentPhoto]);
