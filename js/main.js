@@ -799,6 +799,10 @@ if (experiencesDropdown && experiencesToggle) {
       const open = experiencesDropdown.classList.toggle("open");
       experiencesDropdown.classList.remove("dismissed");
       experiencesToggle.setAttribute("aria-expanded", String(open));
+      if (!open) {
+        experiencesDropdown.classList.remove("active");
+        experiencesToggle.classList.remove("active");
+      }
     }
   });
 
@@ -831,6 +835,10 @@ if (activitiesDropdown && activitiesToggle) {
       const open = activitiesDropdown.classList.toggle("open");
       activitiesDropdown.classList.remove("dismissed");
       activitiesToggle.setAttribute("aria-expanded", String(open));
+      if (!open) {
+        activitiesDropdown.classList.remove("active");
+        activitiesToggle.classList.remove("active");
+      }
     }
   });
 
