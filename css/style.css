@@ -559,6 +559,8 @@ grid-template-columns:repeat(4,minmax(0,1fr));
 gap:14px
 }
 
+.gallery-tile[hidden]{display:none!important}
+
 .gallery-tile{
 display:block;
 width:100%;
