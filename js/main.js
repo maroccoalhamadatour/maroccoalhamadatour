@@ -1288,6 +1288,7 @@ if ("IntersectionObserver" in window) {
   const galleryActions = document.getElementById("galleryActions");
   const moreButton = document.getElementById("galleryMore");
   const allButton = document.getElementById("galleryAll");
+  const lessButton = document.getElementById("galleryLess");
 
   photos.forEach((filename, index) => {
     const button = document.createElement("button");
@@ -1321,14 +1322,17 @@ if ("IntersectionObserver" in window) {
   };
 
   function updateGalleryControls() {
-    if (!galleryActions || !moreButton || !allButton) return;
+    if (!galleryActions || !moreButton || !allButton || !lessButton) return;
     const hasMore = visibleCount < photos.length;
+    const hasExpanded = visibleCount > initialVisible;
     const lang = languageSelect?.value || "de";
     const labels = galleryControlLabels[lang] || galleryControlLabels.de;
     galleryActions.hidden = false;
     moreButton.hidden = !hasMore;
-    allButton.hidden = false;
-    allButton.textContent = hasMore ? labels.all : labels.less;
+    allButton.hidden = !hasMore;
+    lessButton.hidden = !hasExpanded;
+    allButton.textContent = labels.all;
+    lessButton.textContent = labels.less;
   }
 
   function revealPhotos(count) {
@@ -1340,13 +1344,8 @@ if ("IntersectionObserver" in window) {
   }
 
   moreButton?.addEventListener("click", () => revealPhotos(visibleCount + batchSize));
-  allButton?.addEventListener("click", () => {
-    if (visibleCount < photos.length) {
-      revealPhotos(photos.length);
-    } else {
-      revealPhotos(initialVisible);
-    }
-  });
+  allButton?.addEventListener("click", () => revealPhotos(photos.length));
+  lessButton?.addEventListener("click", () => revealPhotos(initialVisible));
   languageSelect?.addEventListener("change", updateGalleryControls);
   updateGalleryControls();
 
