@@ -1360,7 +1360,23 @@ if ("IntersectionObserver" in window) {
 
   moreButton?.addEventListener("click", () => revealPhotos(visibleCount + batchSize));
   allButton?.addEventListener("click", () => revealPhotos(photos.length));
-  lessButton?.addEventListener("click", () => revealPhotos(initialVisible));
+  lessButton?.addEventListener("click", () => {
+    revealPhotos(initialVisible);
+
+    // Nach dem Ausblenden der zusätzlichen Fotos zur Galerie zurückkehren,
+    // damit der darunterliegende Bewertungsbereich nicht an die Stelle rutscht.
+    const gallery = document.getElementById("gallery");
+    if (!gallery) return;
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const header = document.querySelector(".header");
+        const headerHeight = header ? header.getBoundingClientRect().height : 0;
+        const top = window.scrollY + gallery.getBoundingClientRect().top - headerHeight - 12;
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      });
+    });
+  });
   languageSelect?.addEventListener("change", updateGalleryControls);
   updateGalleryControls();
 
