@@ -17,8 +17,13 @@
 .camp-hero h1{font:600 clamp(38px,5vw,62px)/1.12 var(--serif);margin:18px 0}
 .camp-hero h1 em{color:#d7b477}
 .camp-hero p{max-width:680px;margin:0 auto;color:#e1e4dc;font-size:14px;line-height:1.9}
-.camp-section{max-width:1240px;margin:auto;padding:76px 6.5% 100px}
-.camp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.camp-section{width:100%;margin:0 auto;padding:76px 2% 100px;display:grid;grid-template-columns:minmax(76px,.16fr) minmax(0,1240px) minmax(76px,.16fr);column-gap:clamp(12px,2vw,28px);align-items:start}
+.camp-grid{grid-column:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.camp-sketch{grid-row:1;align-self:center;position:sticky;top:150px;width:100%;max-width:190px;margin:55px auto 0;color:#a78350;opacity:.9}
+.camp-sketch svg{display:block;width:100%;height:auto;overflow:visible}
+.camp-sketch-left{grid-column:1}
+.camp-sketch-right{grid-column:3}
+.camp-sketch figcaption{margin-top:8px;text-align:center;font:italic 11px var(--serif);letter-spacing:.08em;color:#9b805b}
 .camp-card{background:#fff;border:1px solid var(--line);box-shadow:0 14px 40px #17251f0c;overflow:hidden}
 .camp-photo{height:310px;overflow:hidden;background:#e8e0d2}
 .camp-photo img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .55s ease}
@@ -36,7 +41,7 @@
 .camp-cta{display:inline-flex;align-items:center;gap:14px;background:#17251f;color:#fff;padding:14px 20px;font-size:11px;font-weight:700;letter-spacing:.3px}
 .camp-cta:hover{background:#987b4d}
 .camp-back{margin-top:42px;text-align:center}
-@media(max-width:760px){.camp-hero{padding:58px 7% 52px}.camp-section{padding:52px 7% 70px}.camp-grid{grid-template-columns:1fr;gap:22px}.camp-photo{height:250px}.camp-copy{padding:24px}.camp-copy>p{min-height:0}}
+@media(max-width:1100px){.camp-section{grid-template-columns:76px minmax(0,1fr) 76px;column-gap:12px;padding-left:2%;padding-right:2%}.camp-sketch{max-width:110px;margin-top:95px}.camp-sketch figcaption{font-size:9px}}\n@media(max-width:760px){.camp-hero{padding:58px 7% 52px}.camp-section{display:block;padding:52px 7% 70px}.camp-sketch{display:none}.camp-grid{grid-template-columns:1fr;gap:22px}.camp-photo{height:250px}.camp-copy{padding:24px}.camp-copy>p{min-height:0}}
 html[dir=rtl] .camp-copy{text-align:right}html[dir=rtl] .camp-includes ul{padding-left:0;padding-right:19px}
 </style>
 </head>
@@ -73,6 +78,17 @@ html[dir=rtl] .camp-copy{text-align:right}html[dir=rtl] .camp-includes ul{paddin
 <p data-camp="intro">Wähle zwischen unserem traditionellen Standard Camp und dem komfortablen Luxury Camp. Beide Angebote verbinden die besondere Atmosphäre der Sahara mit einem herzlichen Empfang.</p>
 </section>
 <section class="camp-section">
+<figure class="camp-sketch camp-sketch-left" aria-hidden="true">
+<svg viewBox="0 0 180 260" role="presentation" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 211 Q48 196 88 207 T172 205"/><path d="M24 205 L39 151 Q72 119 105 151 L121 205"/>
+<path d="M39 151 L73 174 L105 151 M73 174 L73 204 M28 205 Q72 214 118 205"/>
+<path d="M51 159 L51 197 M94 159 L94 197" stroke-dasharray="3 5"/>
+<path d="M132 202 L132 151 M132 151 Q117 137 123 126 Q139 132 140 148 Q145 130 158 126 Q160 143 140 153 M132 154 Q118 145 113 137 M132 151 Q149 143 160 137"/>
+<path d="M17 228 Q55 218 91 228 T166 227 M139 84 Q143 76 147 84 Q151 91 147 96 L139 96 Q135 90 139 84Z M141 96 L141 112 M145 96 L145 112 M136 112 H150"/>
+<path d="M30 82 Q34 77 38 82 M34 76 V88 M25 82 H43"/>
+</g><path d="M73 174 L73 204 M135 96 Q142 101 148 96" stroke="#c69a55" stroke-width="2.5"/>
+</svg><figcaption>Stille in der Sahara</figcaption></figure>
 <div class="camp-grid">
 <article class="camp-card">
 <div class="camp-photo"><img src="images/standard_camp.webp" alt="Standard Camp in der Sahara"></div>
@@ -95,6 +111,15 @@ html[dir=rtl] .camp-copy{text-align:right}html[dir=rtl] .camp-includes ul{paddin
 <a class="camp-cta" href="https://wa.me/212607966514?text=Hello%20Morocco%20Al%20Hamada%20Tour%2C%20I%20am%20interested%20in%20the%20Luxury%20Camp." target="_blank" rel="noopener noreferrer"><span data-camp="askLuxury">Luxury Camp anfragen</span><b>↗</b></a>
 </div></article>
 </div>
+<figure class="camp-sketch camp-sketch-right" aria-hidden="true">
+<svg viewBox="0 0 180 260" role="presentation" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M7 210 Q47 198 88 208 T173 205 M37 204 L55 165 L92 139 L130 165 L148 204"/>
+<path d="M55 165 L92 184 L130 165 M92 184 V204 M47 204 Q92 214 139 204 M64 169 L64 197 M119 169 L119 197" stroke-dasharray="3 5"/>
+<path d="M24 205 Q20 174 29 144 Q36 117 28 96 M29 145 Q9 134 10 119 Q28 122 31 139 Q29 117 44 108 Q51 127 32 145 M29 145 Q45 135 54 122 Q57 140 33 151"/>
+<path d="M12 229 Q54 218 92 228 T170 226 M144 72 Q149 64 154 72 M149 66 V81 M141 73 H157 M92 79 Q96 70 100 79 Q104 86 100 91 H92 Q88 85 92 79Z M94 91 V108 M99 91 V108 M89 108 H104"/>
+</g><path d="M92 184 V204 M29 145 Q36 140 43 135" stroke="#c69a55" stroke-width="2.5"/>
+</svg><figcaption>Unter dem Sternenzelt</figcaption></figure>
 <div class="camp-back"><a class="under-link" href="index.html#experiences"><span data-camp="back">Alle Erlebnisse ansehen</span><span>→</span></a></div>
 </section>
 </main>
