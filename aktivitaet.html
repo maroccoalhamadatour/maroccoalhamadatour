@@ -45,6 +45,9 @@ html[dir=rtl] .detail-main ul{padding-left:0;padding-right:20px}html[dir=rtl] .d
 <script>
 (()=>{
 const id=new URLSearchParams(location.search).get("typ")||"quad";
+document.querySelectorAll('.contact-link[href="index.html#contact"]').forEach(link => {
+  link.href = 'index.html?activity=' + encodeURIComponent(id) + '#contact';
+});
 const copy={
 de:{
  labels:{eyebrow:"AKTIVITÄT IM DETAIL",overview:"Dein Erlebnis <em>im Überblick.</em>",variants:"Tourvarianten",included:"Was ist enthalten?",safety:"Sicherheit & Hinweise",faq:"Häufige Fragen",disclaimer:"Die Preise und Leistungen auf dieser Seite sind vorläufige Vorschläge zur Orientierung. Der Inhaber muss sie vor Veröffentlichung bzw. Buchungsannahme bestätigen. Verfügbarkeit, Sicherheitsausstattung und endgültige Konditionen werden vor jeder Buchung individuell geklärt.",prices:"Preise & Anfrage",priceIntro:"Wähle deine Tour. Der Gesamtpreis ist ein unverbindlicher Richtwert.",location:"Ort",duration:"Dauer",priceUnit:"Preisberechnung",suitable:"Geeignet für",request:"Preis auf Anfrage",people:"Teilnehmer",date:"Wunschtermin",time:"Bevorzugte Startzeit",total:"Geschätzter Gesamtpreis",send:"Aktivität anfragen",contact:"Oder über das Kontaktformular anfragen",per:"pro Person",unit:"pro Fahrzeug",times:["Sonnenaufgang","Vormittag","Nachmittag","Sonnenuntergang","Flexibel"],datePlaceholder:"Datum auswählen"},
