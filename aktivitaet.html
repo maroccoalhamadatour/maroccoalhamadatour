@@ -123,6 +123,7 @@ function render(){
  const people=document.getElementById("people");people.setAttribute("aria-label",t.people);
  document.getElementById("languageSelect").value=lang;
  document.getElementById("booking").hidden=idOk==="quad";
+ document.querySelector(".price-note").hidden=idOk==="quad";
  document.getElementById("bookingContact").hidden=idOk!=="quad";
  updateTotal();
 }
