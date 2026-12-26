@@ -122,10 +122,10 @@ function render(){
  const date=document.getElementById("date");date.placeholder=t.datePlaceholder;
  const people=document.getElementById("people");people.setAttribute("aria-label",t.people);
  document.getElementById("languageSelect").value=lang;
- document.getElementById("booking").hidden=idOk==="quad";
+ document.getElementById("booking").hidden=idOk==="quad"||idOk==="pferde";
  document.querySelector(".price-note").hidden=idOk==="quad";
  document.querySelector(".disclaimer").hidden=idOk==="quad";
- document.getElementById("bookingContact").hidden=idOk!=="quad";
+ document.getElementById("bookingContact").hidden=idOk!=="quad"&&idOk!=="pferde";
  updateTotal();
 }
 function updateTotal(){const t=getData().labels,p=getItem(),price=Number(document.querySelector("#duration option:checked")?.dataset.price||0),people=Number(document.getElementById("people").value||1);let total=0;if(price){if(idOk==="pferde")total=people===1?50*price:people===2?80*price:0;else if(idOk==="kamel"||idOk==="quad")total=price*people;else if(idOk==="buggy")total=price*Math.ceil(people/2);else if(idOk==="jeep")total=price*Math.ceil(people/4)}document.getElementById("total").textContent=total?fmt(total):t.request}
