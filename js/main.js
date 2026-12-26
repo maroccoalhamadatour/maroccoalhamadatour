@@ -1106,20 +1106,29 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape" && travelModal && !travelModal.hidden) closeTravelModal();
 });
 
-// Aktivitätsseite: Auswahl aus der URL übernehmen und Anfrageformular direkt öffnen.
-const activityContext = new URLSearchParams(window.location.search).get("activity");
-if (activityContext && travelRequestForm) {
+// Angebot oder Aktivität aus der URL übernehmen und im Anfrageformular vorauswählen.
+const params = new URLSearchParams(window.location.search);
+const activityContext = params.get("activity");
+const tourContext = params.get("tour");
+
+if (travelRequestForm && (activityContext || tourContext)) {
   const activityNames = {
     pferde: "Reiten", kamel: "Kamelreiten", quad: "Quadfahren",
     buggy: "Buggyfahren", jeep: "Jeep 4×4", ktm: "KTM-Motorräder"
   };
-  const selectedActivity = activityNames[activityContext] || activityContext;
+  const tourNames = {
+    hamada: "The Hamada Tour",
+    "sahara-trekking": "Sahara Trekking",
+    camp: "CAMP"
+  };
+  const selectedActivity = tourNames[tourContext] || activityNames[activityContext] || activityContext || "";
   const activityField = travelRequestForm.querySelector('[name="activityContext"]');
   if (activityField) activityField.value = selectedActivity;
-  // Die von der Aktivitätsseite übergebene Aktivität auch sichtbar vorauswählen.
-  const activityCheckbox = Array.from(travelRequestForm.querySelectorAll('input[name="interests"]'))
+
+  const selectedCheckbox = Array.from(travelRequestForm.querySelectorAll('input[name="interests"]'))
     .find(input => input.value === selectedActivity);
-  if (activityCheckbox) activityCheckbox.checked = true;
+  if (selectedCheckbox) selectedCheckbox.checked = true;
+
   if (window.location.hash === "#contact") openTravelModal();
 }
 
