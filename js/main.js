@@ -1106,6 +1106,18 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape" && travelModal && !travelModal.hidden) closeTravelModal();
 });
 
+// Aktivitätsseite: Auswahl aus der URL übernehmen und Anfrageformular direkt öffnen.
+const activityContext = new URLSearchParams(window.location.search).get("activity");
+if (activityContext && travelRequestForm) {
+  const activityNames = {
+    pferde: "Reiten", kamel: "Kamelreiten", quad: "Quadfahren",
+    buggy: "Buggyfahren", jeep: "Jeep 4×4", ktm: "KTM-Motorräder"
+  };
+  const activityField = travelRequestForm.querySelector('[name="activityContext"]');
+  if (activityField) activityField.value = activityNames[activityContext] || activityContext;
+  if (window.location.hash === "#contact") openTravelModal();
+}
+
 if (travelRequestForm) {
   travelRequestForm.addEventListener("submit", async event => {
     event.preventDefault();
@@ -1114,6 +1126,7 @@ if (travelRequestForm) {
     const interests = data.getAll("interests");
     const details = [
       "REISEANFRAGE – MOROCCO AL HAMADA TOUR",
+      "Aktivität: " + (data.get("activityContext") || "Keine bestimmte Aktivität"),
       "Ankunft: " + (data.get("arrival") || "Nicht angegeben"),
       "Abreise: " + (data.get("departure") || "Nicht angegeben"),
       "Termine flexibel: " + (data.get("flexible") ? "Ja" : "Nein"),
