@@ -1120,7 +1120,8 @@ if (travelRequestForm && (activityContext || tourContext)) {
     hamada: "The Hamada Tour",
     "sahara-trekking": "Sahara Trekking",
     "camp-luxury": "Luxus-Wüstencamp",
-    "camp-standard": "Standard-Wüstencamp"
+    "camp-standard": "Standard-Wüstencamp",
+    transport: "Transport"
   };
   const selectedActivity = tourNames[tourContext] || activityNames[activityContext] || activityContext || "";
   const activityField = travelRequestForm.querySelector('[name="activityContext"]');
