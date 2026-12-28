@@ -161,18 +161,6 @@ def sende_brevo_email(anfrage: KontaktAnfrage):
 {anfrage.message}
 """
 
-    text_inhalt = f"""
-Neue Kontaktanfrage - Morocco Al Hamada Tour
-
-Name: {anfrage.name}
-E-Mail: {anfrage.email}
-Gewünschte Tour: {interest_anzeige}
-Wunschtermin: {anfrage.date or "Kein Termin angegeben"}
-
-Nachricht:
-{anfrage.message}
-"""
-
     daten = {
         "sender": {
             "name": BREVO_SENDER_NAME,
