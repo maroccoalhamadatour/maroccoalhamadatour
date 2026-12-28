@@ -96,6 +96,8 @@ class KontaktAnfrage(BaseModel):
 
     message: str = Field(min_length=1, max_length=5000)
 
+    language: str = Field(default="de", min_length=2, max_length=2)
+
 
 # ==========================================
 # BREVO E-MAIL VERSAND
@@ -108,117 +110,56 @@ def sende_brevo_email(anfrage: KontaktAnfrage):
             "Der Brevo-API-Schlüssel wurde nicht eingerichtet."
         )
 
+    sprache = (anfrage.language or "de").lower().strip()
+    if sprache not in {"de", "en", "fr", "es", "ar"}:
+        sprache = "de"
+    tabelle = {
+      "de": ["Neue Kontaktanfrage - Morocco Al Hamada Tour","KUNDENSERVICE · NEUE ANFRAGE","Eine neue Anfrage ist eingegangen","Ein Besucher deiner Website hat das Kontaktformular ausgefüllt. Hier findest du alle Angaben auf einen Blick.","KONTAKTDATEN","NAME","E-MAIL-ADRESSE","REISEWUNSCH","INTERESSE","WUNSCHTERMIN","Kein Termin angegeben","NACHRICHT DES KUNDEN","Auf Kundenanfrage antworten","Beim Antworten wird die E-Mail-Adresse des Kunden automatisch übernommen.","Diese Nachricht wurde automatisch über das Kontaktformular der Website versendet.","Neue Kontaktanfrage","Kunde","Gewünschte Tour","Wunschtermin","Nachricht","Individuelle Reiseanfrage"],
+      "en": ["New enquiry - Morocco Al Hamada Tour","CUSTOMER SERVICE · NEW ENQUIRY","A new enquiry has arrived","A visitor has submitted the website contact form. Here are all the details at a glance.","CONTACT DETAILS","NAME","EMAIL ADDRESS","TRAVEL REQUEST","INTEREST","PREFERRED DATE","No date specified","CUSTOMER MESSAGE","Reply to customer enquiry","The customer's email address will be added automatically when you reply.","This message was automatically sent through the website contact form.","New customer enquiry","Customer","Requested tour","Preferred date","Message","Individual travel enquiry"],
+      "fr": ["Nouvelle demande - Morocco Al Hamada Tour","SERVICE CLIENT · NOUVELLE DEMANDE","Vous avez reçu une nouvelle demande","Un visiteur a rempli le formulaire de contact du site. Voici tous les détails.","COORDONNÉES","NOM","ADRESSE E-MAIL","VOYAGE SOUHAITÉ","INTÉRÊT","DATE SOUHAITÉE","Aucune date indiquée","MESSAGE DU CLIENT","Répondre au client","L’adresse e-mail du client sera ajoutée automatiquement.","Ce message a été envoyé automatiquement via le formulaire de contact du site.","Nouvelle demande client","Client","Circuit souhaité","Date souhaitée","Message","Demande de voyage personnalisée"],
+      "es": ["Nueva consulta - Morocco Al Hamada Tour","ATENCIÓN AL CLIENTE · NUEVA CONSULTA","Has recibido una nueva consulta","Un visitante ha enviado el formulario de contacto de la web. Aquí tienes todos los datos.","DATOS DE CONTACTO","NOMBRE","CORREO ELECTRÓNICO","SOLICITUD DE VIAJE","INTERÉS","FECHA DESEADA","No se ha indicado ninguna fecha","MENSAJE DEL CLIENTE","Responder al cliente","La dirección de correo del cliente se añadirá automáticamente al responder.","Este mensaje se ha enviado automáticamente mediante el formulario de contacto de la web.","Nueva consulta de cliente","Cliente","Viaje solicitado","Fecha deseada","Mensaje","Solicitud de viaje personalizada"],
+      "ar": ["استفسار جديد - Morocco Al Hamada Tour","خدمة العملاء · استفسار جديد","تم استلام استفسار جديد","قام أحد زوار الموقع بإرسال نموذج التواصل. تجد أدناه جميع التفاصيل.","بيانات التواصل","الاسم","البريد الإلكتروني","تفاصيل الرحلة","الاهتمام","التاريخ المفضل","لم يتم تحديد تاريخ","رسالة العميل","الرد على استفسار العميل","سيتم إدراج بريد العميل تلقائياً عند الرد.","تم إرسال هذه الرسالة تلقائياً عبر نموذج التواصل في الموقع.","استفسار جديد من عميل","العميل","الرحلة المطلوبة","التاريخ المفضل","الرسالة","طلب رحلة مخصص"]
+    }[sprache]
+    richtung = "rtl" if sprache == "ar" else "ltr"
     name = escape(anfrage.name)
     email = escape(anfrage.email)
-    tour_bezeichnungen = {
-        "Sahara 4x4 Tour": "Sahara-4x4-Tour",
-        "Camel ride": "Kamelritt",
-        "Desert camp": "Wüstencamp",
-        "Airport transfer": "Flughafentransfer",
-        "Other": "Sonstiges",
-    }
-    interest_anzeige = tour_bezeichnungen.get(
-        anfrage.interest.strip(),
-        anfrage.interest.strip()
-    )
-    interest = escape(interest_anzeige)
-    date = escape(anfrage.date or "Kein Termin angegeben")
-    message = escape(anfrage.message).replace("\n", "<br>")
-
-    antwort_betreff = quote("Ihre Anfrage - Morocco Al Hamada Tour", safe="")
+    interest_roh = tabelle[20] if anfrage.interest.strip() == "Individuelle Reiseanfrage" else anfrage.interest.strip()
+    interest = escape(interest_roh)
+    date_roh = anfrage.date or tabelle[10]
+    date = escape(date_roh)
+    message = escape(anfrage.message).replace("\\n", "<br>")
+    antwort_betreff = quote(tabelle[0], safe="")
     antwort_link = f"mailto:{email}?subject={antwort_betreff}"
-
     html_inhalt = f"""
     <!DOCTYPE html>
-    <html lang="de">
-    <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <meta name="color-scheme" content="light">
-      <title>Neue Kundenanfrage</title>
-    </head>
-    <body style="margin:0;padding:0;background-color:#f3f5f2;font-family:Arial,Helvetica,sans-serif;color:#26332d;">
-      <div style="display:none;font-size:1px;color:#f3f5f2;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">
-        Eine neue Kundenanfrage ist über die Website eingegangen.
-      </div>
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3f5f2;padding:28px 12px;">
-        <tr>
-          <td align="center">
-            <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#ffffff;border:1px solid #e4e9e3;border-radius:12px;overflow:hidden;">
-              <tr>
-                <td style="background-color:#174b3b;padding:26px 30px 22px;border-bottom:4px solid #d7b86b;">
-                  <div style="font-size:21px;line-height:1.3;font-weight:bold;letter-spacing:1px;color:#ffffff;">MOROCCO AL HAMADA TOUR</div>
-                  <div style="padding-top:7px;font-size:11px;letter-spacing:2px;color:#e8d9ad;">KUNDENSERVICE · NEUE ANFRAGE</div>
-                </td>
-              </tr>
-              <tr>
-                <td style="padding:30px 30px 18px;">
-                  <div style="font-size:23px;line-height:1.3;font-weight:bold;color:#174b3b;">Eine neue Anfrage ist eingegangen</div>
-                  <p style="margin:10px 0 0;font-size:14px;line-height:1.7;color:#647168;">Ein Besucher deiner Website hat das Kontaktformular ausgefüllt. Hier findest du alle Angaben auf einen Blick.</p>
-                </td>
-              </tr>
-              <tr>
-                <td style="padding:8px 30px 4px;">
-                  <div style="font-size:12px;font-weight:bold;letter-spacing:1.2px;color:#8b7650;padding-bottom:10px;border-bottom:1px solid #e8ece7;">KONTAKTDATEN</div>
-                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                    <tr>
-                      <td style="padding:13px 0 5px;font-size:12px;color:#7a857d;">NAME</td>
-                    </tr>
-                    <tr>
-                      <td style="padding:0 0 12px;font-size:16px;font-weight:bold;color:#26332d;">{name}</td>
-                    </tr>
-                    <tr>
-                      <td style="padding:10px 0 5px;border-top:1px solid #edf0ec;font-size:12px;color:#7a857d;">E-MAIL-ADRESSE</td>
-                    </tr>
-                    <tr>
-                      <td style="padding:0 0 12px;font-size:15px;color:#174b3b;"><a href="mailto:{email}" style="color:#174b3b;text-decoration:underline;">{email}</a></td>
-                    </tr>
-                  </table>
-                </td>
-              </tr>
-              <tr>
-                <td style="padding:14px 30px 8px;">
-                  <div style="font-size:12px;font-weight:bold;letter-spacing:1.2px;color:#8b7650;padding-bottom:10px;border-bottom:1px solid #e8ece7;">REISEWUNSCH</div>
-                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:12px;background-color:#f6f7f3;border:1px solid #e8ece7;border-radius:8px;">
-                    <tr>
-                      <td style="padding:14px 16px;font-size:12px;color:#778178;">INTERESSE</td>
-                      <td align="right" style="padding:14px 16px;font-size:14px;font-weight:bold;color:#174b3b;">{interest}</td>
-                    </tr>
-                    <tr>
-                      <td colspan="2" style="padding:0 16px;"><div style="height:1px;background-color:#e3e9e1;"></div></td>
-                    </tr>
-                    <tr>
-                      <td style="padding:14px 16px;font-size:12px;color:#778178;">WUNSCHTERMIN</td>
-                      <td align="right" style="padding:14px 16px;font-size:14px;font-weight:bold;color:#26332d;">{date}</td>
-                    </tr>
-                  </table>
-                </td>
-              </tr>
-              <tr>
-                <td style="padding:20px 30px 8px;">
-                  <div style="font-size:12px;font-weight:bold;letter-spacing:1.2px;color:#8b7650;padding-bottom:10px;border-bottom:1px solid #e8ece7;">NACHRICHT DES KUNDEN</div>
-                  <div style="margin-top:12px;padding:17px;background-color:#fbfaf6;border-left:3px solid #d7b86b;border-radius:4px;font-size:14px;line-height:1.8;color:#354239;">{message}</div>
-                </td>
-              </tr>
-              <tr>
-                <td align="center" style="padding:26px 30px 30px;">
-                  <a href="{antwort_link}" style="display:inline-block;padding:14px 25px;background-color:#174b3b;border:1px solid #174b3b;border-radius:6px;color:#ffffff;text-decoration:none;font-size:14px;font-weight:bold;">Auf Kundenanfrage antworten</a>
-                  <div style="padding-top:12px;font-size:11px;line-height:1.6;color:#7b867d;">Beim Antworten wird die E-Mail-Adresse des Kunden automatisch übernommen.</div>
-                </td>
-              </tr>
-              <tr>
-                <td style="padding:19px 30px;background-color:#f6f7f3;border-top:1px solid #e6ebe4;text-align:center;">
-                  <div style="font-size:12px;font-weight:bold;color:#174b3b;">MOROCCO AL HAMADA TOUR</div>
-                  <div style="padding-top:6px;font-size:11px;line-height:1.6;color:#7b867d;">Diese Nachricht wurde automatisch über das Kontaktformular der Website versendet.</div>
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>
-      </table>
-    </body>
-    </html>
+    <html lang="{sprache}" dir="{richtung}">
+    <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="light"><title>{tabelle[2]}</title></head>
+    <body style="margin:0;padding:0;background-color:#f3f5f2;font-family:Arial,Helvetica,sans-serif;color:#26332d;direction:{richtung};">
+      <div style="display:none;font-size:1px;color:#f3f5f2;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">{tabelle[3]}</div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3f5f2;padding:28px 12px;"><tr><td align="center">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#ffffff;border:1px solid #e4e9e3;border-radius:12px;overflow:hidden;">
+          <tr><td style="background-color:#174b3b;padding:26px 30px 22px;border-bottom:4px solid #d7b86b;"><div style="font-size:21px;line-height:1.3;font-weight:bold;letter-spacing:1px;color:#ffffff;">MOROCCO AL HAMADA TOUR</div><div style="padding-top:7px;font-size:11px;letter-spacing:2px;color:#e8d9ad;">{tabelle[1]}</div></td></tr>
+          <tr><td style="padding:30px 30px 18px;text-align:{'right' if sprache == 'ar' else 'left'};"><div style="font-size:23px;line-height:1.3;font-weight:bold;color:#174b3b;">{tabelle[2]}</div><p style="margin:10px 0 0;font-size:14px;line-height:1.7;color:#647168;">{tabelle[3]}</p></td></tr>
+          <tr><td style="padding:8px 30px 4px;"><div style="font-size:12px;font-weight:bold;letter-spacing:1.2px;color:#8b7650;padding-bottom:10px;border-bottom:1px solid #e8ece7;">{tabelle[4]}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:13px 0 5px;font-size:12px;color:#7a857d;">{tabelle[5]}</td></tr><tr><td style="padding:0 0 12px;font-size:16px;font-weight:bold;color:#26332d;">{name}</td></tr><tr><td style="padding:10px 0 5px;border-top:1px solid #edf0ec;font-size:12px;color:#7a857d;">{tabelle[6]}</td></tr><tr><td style="padding:0 0 12px;font-size:15px;color:#174b3b;"><a href="mailto:{email}" style="color:#174b3b;text-decoration:underline;">{email}</a></td></tr></table></td></tr>
+          <tr><td style="padding:14px 30px 8px;"><div style="font-size:12px;font-weight:bold;letter-spacing:1.2px;color:#8b7650;padding-bottom:10px;border-bottom:1px solid #e8ece7;">{tabelle[7]}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:12px;background-color:#f6f7f3;border:1px solid #e8ece7;border-radius:8px;"><tr><td style="padding:14px 16px;font-size:12px;color:#778178;">{tabelle[8]}</td><td align="right" style="padding:14px 16px;font-size:14px;font-weight:bold;color:#174b3b;">{interest}</td></tr><tr><td colspan="2" style="padding:0 16px;"><div style="height:1px;background-color:#e3e9e1;"></div></td></tr><tr><td style="padding:14px 16px;font-size:12px;color:#778178;">{tabelle[9]}</td><td align="right" style="padding:14px 16px;font-size:14px;font-weight:bold;color:#26332d;">{date}</td></tr></table></td></tr>
+          <tr><td style="padding:20px 30px 8px;"><div style="font-size:12px;font-weight:bold;letter-spacing:1.2px;color:#8b7650;padding-bottom:10px;border-bottom:1px solid #e8ece7;">{tabelle[11]}</div><div style="margin-top:12px;padding:17px;background-color:#fbfaf6;border-left:3px solid #d7b86b;border-radius:4px;font-size:14px;line-height:1.8;color:#354239;">{message}</div></td></tr>
+          <tr><td align="center" style="padding:26px 30px 30px;"><a href="{antwort_link}" style="display:inline-block;padding:14px 25px;background-color:#174b3b;border:1px solid #174b3b;border-radius:6px;color:#ffffff;text-decoration:none;font-size:14px;font-weight:bold;">{tabelle[12]}</a><div style="padding-top:12px;font-size:11px;line-height:1.6;color:#7b867d;">{tabelle[13]}</div></td></tr>
+          <tr><td style="padding:19px 30px;background-color:#f6f7f3;border-top:1px solid #e6ebe4;text-align:center;"><div style="font-size:12px;font-weight:bold;color:#174b3b;">MOROCCO AL HAMADA TOUR</div><div style="padding-top:6px;font-size:11px;line-height:1.6;color:#7b867d;">{tabelle[14]}</div></td></tr>
+        </table>
+      </td></tr></table>
+    </body></html>
     """
+    text_inhalt = f"""
+{tabelle[15]} - Morocco Al Hamada Tour
+
+{tabelle[16]}: {anfrage.name}
+{tabelle[6]}: {anfrage.email}
+{tabelle[17]}: {interest}
+{tabelle[18]}: {date_roh}
+
+{tabelle[19]}:
+{anfrage.message}
+"""
 
     text_inhalt = f"""
 Neue Kontaktanfrage - Morocco Al Hamada Tour
@@ -247,7 +188,7 @@ Nachricht:
             "email": anfrage.email,
             "name": anfrage.name
         },
-        "subject": "Neue Kontaktanfrage - Morocco Al Hamada Tour",
+        "subject": tabelle[0],
         "htmlContent": html_inhalt,
         "textContent": text_inhalt
     }
