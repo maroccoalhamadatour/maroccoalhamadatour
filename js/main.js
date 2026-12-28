@@ -1192,7 +1192,6 @@ if (travelRequestForm) {
       language: document.documentElement.lang || "de"
     };
     const button = travelRequestForm.querySelector('button[type="submit"]');
-    const lang = languageSelect?.value || "de";
     const texts = travelFormTranslations[lang] || travelFormTranslations.de;
     if (button) { button.disabled = true; button.querySelector("span").textContent = texts.travelSending; }
     try {
