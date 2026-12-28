@@ -1140,21 +1140,48 @@ if (travelRequestForm) {
     if (!travelRequestForm.reportValidity()) return;
     const data = new FormData(travelRequestForm);
     const interests = data.getAll("interests");
+    const lang = languageSelect?.value || "de";
+    const labels = {
+      de:["REISEANFRAGE – MOROCCO AL HAMADA TOUR","Aktivität","Keine bestimmte Aktivität","Ankunft","Nicht angegeben","Abreise","Termine flexibel","Ja","Nein","Erwachsene","Kinder","Startstadt","Zielstadt","Reisestil","Interessen","Keine Auswahl","Weitere Wünsche","Keine","Telefon / WhatsApp","Bevorzugte Antwort","E-Mail"],
+      en:["TRAVEL ENQUIRY – MOROCCO AL HAMADA TOUR","Activity","No specific activity","Arrival","Not specified","Departure","Dates flexible","Yes","No","Adults","Children","Starting city","Destination","Travel style","Interests","None selected","Additional wishes","None","Phone / WhatsApp","Preferred contact","Email"],
+      fr:["DEMANDE DE VOYAGE – MOROCCO AL HAMADA TOUR","Activité","Aucune activité précise","Arrivée","Non indiqué","Départ","Dates flexibles","Oui","Non","Adultes","Enfants","Ville de départ","Destination","Style de voyage","Centres d’intérêt","Aucun choix","Autres souhaits","Aucun","Téléphone / WhatsApp","Réponse souhaitée","E-mail"],
+      es:["SOLICITUD DE VIAJE – MOROCCO AL HAMADA TOUR","Actividad","Ninguna actividad específica","Llegada","No indicado","Salida","Fechas flexibles","Sí","No","Adultos","Niños","Ciudad de salida","Destino","Estilo de viaje","Intereses","Ninguna selección","Otros deseos","Ninguno","Teléfono / WhatsApp","Respuesta preferida","Correo electrónico"],
+      ar:["طلب رحلة – MOROCCO AL HAMADA TOUR","النشاط","لا يوجد نشاط محدد","الوصول","غير محدد","المغادرة","التواريخ مرنة","نعم","لا","البالغون","الأطفال","مدينة الانطلاق","الوجهة","أسلوب الرحلة","الاهتمامات","لم يتم الاختيار","طلبات إضافية","لا يوجد","الهاتف / واتساب","طريقة التواصل المفضلة","البريد الإلكتروني"]
+    }[lang] || [];
+    const valueTranslations = {
+      "Privat":{en:"Private",fr:"Privé",es:"Privado",ar:"خاص"},
+      "Geteilt":{en:"Shared",fr:"Partagé",es:"Compartido",ar:"مشترك"},
+      "Nicht sicher":{en:"Not sure",fr:"Pas sûr",es:"No estoy seguro",ar:"غير متأكد"},
+      "Buggyfahren":{en:"Buggy driving",fr:"Conduite de buggy",es:"Conducción de buggy",ar:"قيادة الباغي"},
+      "Quadfahren":{en:"Quad biking",fr:"Quad",es:"Conducción de quad",ar:"قيادة الدراجات الرباعية"},
+      "Kamelreiten":{en:"Camel riding",fr:"Balade à dos de chameau",es:"Paseo en camello",ar:"ركوب الجمال"},
+      "Reiten":{en:"Horse riding",fr:"Équitation",es:"Paseo a caballo",ar:"ركوب الخيل"},
+      "Wandern":{en:"Hiking",fr:"Randonnée",es:"Senderismo",ar:"المشي لمسافات طويلة"},
+      "KTM-Motorräder":{en:"KTM motorcycles",fr:"Motos KTM",es:"Motocicletas KTM",ar:"دراجات KTM النارية"},
+      "Luxus-Wüstencamp":{en:"Luxury desert camp",fr:"Campement de luxe dans le désert",es:"Campamento de lujo en el desierto",ar:"مخيم صحراوي فاخر"},
+      "Standard-Wüstencamp":{en:"Standard desert camp",fr:"Campement standard dans le désert",es:"Campamento estándar en el desierto",ar:"مخيم صحراوي عادي"},
+      "Andere":{en:"Other",fr:"Autre",es:"Otro",ar:"أخرى"},
+      "E-Mail":{en:"Email",fr:"E-mail",es:"Correo electrónico",ar:"البريد الإلكتروني"}
+    };
+    const translateValue = value => {
+      const item = valueTranslations[String(value || "").trim()];
+      return item && item[lang] ? item[lang] : (value || labels[4]);
+    };
     const details = [
-      "REISEANFRAGE – MOROCCO AL HAMADA TOUR",
-      "Aktivität: " + (data.get("activityContext") || "Keine bestimmte Aktivität"),
-      "Ankunft: " + (data.get("arrival") || "Nicht angegeben"),
-      "Abreise: " + (data.get("departure") || "Nicht angegeben"),
-      "Termine flexibel: " + (data.get("flexible") ? "Ja" : "Nein"),
-      "Erwachsene: " + (data.get("adults") || "2"),
-      "Kinder: " + (data.get("children") || "0"),
-      "Startstadt: " + (data.get("startCity") || "Nicht angegeben"),
-      "Zielstadt: " + (data.get("endCity") || "Nicht angegeben"),
-      "Reisestil: " + (data.get("style") || "Nicht angegeben"),
-      "Interessen: " + (interests.length ? interests.join(", ") : "Keine Auswahl"),
-      "Weitere Wünsche: " + (data.get("notes") || "Keine"),
-      "Telefon / WhatsApp: " + (data.get("phone") || "Nicht angegeben"),
-      "Bevorzugte Antwort: " + (data.get("reply") || "E-Mail")
+      labels[0],
+      labels[1] + ": " + translateValue(data.get("activityContext") || labels[2]),
+      labels[3] + ": " + (data.get("arrival") || labels[4]),
+      labels[5] + ": " + (data.get("departure") || labels[4]),
+      labels[6] + ": " + (data.get("flexible") ? labels[7] : labels[8]),
+      labels[9] + ": " + (data.get("adults") || "2"),
+      labels[10] + ": " + (data.get("children") || "0"),
+      labels[11] + ": " + translateValue(data.get("startCity")),
+      labels[12] + ": " + translateValue(data.get("endCity")),
+      labels[13] + ": " + translateValue(data.get("style")),
+      labels[14] + ": " + (interests.length ? interests.map(translateValue).join(", ") : labels[15]),
+      labels[16] + ": " + (data.get("notes") || labels[17]),
+      labels[18] + ": " + (data.get("phone") || labels[4]),
+      labels[19] + ": " + translateValue(data.get("reply") || "E-Mail")
     ].join("\n");
     const payload = {
       name: String(data.get("name") || "").trim(),
