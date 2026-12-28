@@ -127,7 +127,7 @@ def sende_brevo_email(anfrage: KontaktAnfrage):
     interest = escape(interest_roh)
     date_roh = anfrage.date or tabelle[10]
     date = escape(date_roh)
-    message = escape(anfrage.message).replace("\\n", "<br>")
+    message = escape(anfrage.message).replace("\n", "<br>")
     antwort_betreff = quote(tabelle[0], safe="")
     antwort_link = f"mailto:{email}?subject={antwort_betreff}"
     html_inhalt = f"""
