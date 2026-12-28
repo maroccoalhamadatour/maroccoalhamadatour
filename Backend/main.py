@@ -125,35 +125,97 @@ def sende_brevo_email(anfrage: KontaktAnfrage):
     date = escape(anfrage.date or "Kein Termin angegeben")
     message = escape(anfrage.message).replace("\n", "<br>")
 
+    antwort_betreff = quote("Ihre Anfrage - Morocco Al Hamada Tour", safe="")
+    antwort_link = f"mailto:{email}?subject={antwort_betreff}"
+
     html_inhalt = f"""
-    <html>
-    <body style="font-family: Arial, sans-serif; color: #333;">
-
-        <h2 style="color: #174b3b;">
-            Neue Kontaktanfrage - Morocco Al Hamada Tour
-        </h2>
-
-        <p>Es ist eine neue Anfrage über die Website eingegangen.</p>
-
-        <hr>
-
-        <p><strong>Name:</strong><br>{name}</p>
-
-        <p><strong>E-Mail:</strong><br>{email}</p>
-
-        <p><strong>Gewünschte Tour:</strong><br>{interest}</p>
-
-        <p><strong>Wunschtermin:</strong><br>{date}</p>
-
-        <p><strong>Nachricht:</strong><br>{message}</p>
-
-        <hr>
-
-        <p style="color: #777; font-size: 12px;">
-            Diese Nachricht wurde automatisch über
-            Morocco Al Hamada Tour versendet.
-        </p>
-
+    <!DOCTYPE html>
+    <html lang="de">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="color-scheme" content="light">
+      <title>Neue Kundenanfrage</title>
+    </head>
+    <body style="margin:0;padding:0;background-color:#f3f5f2;font-family:Arial,Helvetica,sans-serif;color:#26332d;">
+      <div style="display:none;font-size:1px;color:#f3f5f2;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">
+        Eine neue Kundenanfrage ist über die Website eingegangen.
+      </div>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3f5f2;padding:28px 12px;">
+        <tr>
+          <td align="center">
+            <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#ffffff;border:1px solid #e4e9e3;border-radius:12px;overflow:hidden;">
+              <tr>
+                <td style="background-color:#174b3b;padding:26px 30px 22px;border-bottom:4px solid #d7b86b;">
+                  <div style="font-size:21px;line-height:1.3;font-weight:bold;letter-spacing:1px;color:#ffffff;">MOROCCO AL HAMADA TOUR</div>
+                  <div style="padding-top:7px;font-size:11px;letter-spacing:2px;color:#e8d9ad;">KUNDENSERVICE · NEUE ANFRAGE</div>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:30px 30px 18px;">
+                  <div style="font-size:23px;line-height:1.3;font-weight:bold;color:#174b3b;">Eine neue Anfrage ist eingegangen</div>
+                  <p style="margin:10px 0 0;font-size:14px;line-height:1.7;color:#647168;">Ein Besucher deiner Website hat das Kontaktformular ausgefüllt. Hier findest du alle Angaben auf einen Blick.</p>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:8px 30px 4px;">
+                  <div style="font-size:12px;font-weight:bold;letter-spacing:1.2px;color:#8b7650;padding-bottom:10px;border-bottom:1px solid #e8ece7;">KONTAKTDATEN</div>
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr>
+                      <td style="padding:13px 0 5px;font-size:12px;color:#7a857d;">NAME</td>
+                    </tr>
+                    <tr>
+                      <td style="padding:0 0 12px;font-size:16px;font-weight:bold;color:#26332d;">{name}</td>
+                    </tr>
+                    <tr>
+                      <td style="padding:10px 0 5px;border-top:1px solid #edf0ec;font-size:12px;color:#7a857d;">E-MAIL-ADRESSE</td>
+                    </tr>
+                    <tr>
+                      <td style="padding:0 0 12px;font-size:15px;color:#174b3b;"><a href="mailto:{email}" style="color:#174b3b;text-decoration:underline;">{email}</a></td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:14px 30px 8px;">
+                  <div style="font-size:12px;font-weight:bold;letter-spacing:1.2px;color:#8b7650;padding-bottom:10px;border-bottom:1px solid #e8ece7;">REISEWUNSCH</div>
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:12px;background-color:#f6f7f3;border:1px solid #e8ece7;border-radius:8px;">
+                    <tr>
+                      <td style="padding:14px 16px;font-size:12px;color:#778178;">INTERESSE</td>
+                      <td align="right" style="padding:14px 16px;font-size:14px;font-weight:bold;color:#174b3b;">{interest}</td>
+                    </tr>
+                    <tr>
+                      <td colspan="2" style="padding:0 16px;"><div style="height:1px;background-color:#e3e9e1;"></div></td>
+                    </tr>
+                    <tr>
+                      <td style="padding:14px 16px;font-size:12px;color:#778178;">WUNSCHTERMIN</td>
+                      <td align="right" style="padding:14px 16px;font-size:14px;font-weight:bold;color:#26332d;">{date}</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:20px 30px 8px;">
+                  <div style="font-size:12px;font-weight:bold;letter-spacing:1.2px;color:#8b7650;padding-bottom:10px;border-bottom:1px solid #e8ece7;">NACHRICHT DES KUNDEN</div>
+                  <div style="margin-top:12px;padding:17px;background-color:#fbfaf6;border-left:3px solid #d7b86b;border-radius:4px;font-size:14px;line-height:1.8;color:#354239;">{message}</div>
+                </td>
+              </tr>
+              <tr>
+                <td align="center" style="padding:26px 30px 30px;">
+                  <a href="{antwort_link}" style="display:inline-block;padding:14px 25px;background-color:#174b3b;border:1px solid #174b3b;border-radius:6px;color:#ffffff;text-decoration:none;font-size:14px;font-weight:bold;">Auf Kundenanfrage antworten</a>
+                  <div style="padding-top:12px;font-size:11px;line-height:1.6;color:#7b867d;">Beim Antworten wird die E-Mail-Adresse des Kunden automatisch übernommen.</div>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:19px 30px;background-color:#f6f7f3;border-top:1px solid #e6ebe4;text-align:center;">
+                  <div style="font-size:12px;font-weight:bold;color:#174b3b;">MOROCCO AL HAMADA TOUR</div>
+                  <div style="padding-top:6px;font-size:11px;line-height:1.6;color:#7b867d;">Diese Nachricht wurde automatisch über das Kontaktformular der Website versendet.</div>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
     </body>
     </html>
     """
