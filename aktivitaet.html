@@ -126,7 +126,7 @@ function render(){
  const people=document.getElementById("people");people.setAttribute("aria-label",t.people);
  document.getElementById("languageSelect").value=lang;
  document.getElementById("booking").hidden=idOk==="quad"||idOk==="pferde"||idOk==="buggy";
- const priceNote=document.querySelector(".price-note");if(priceNote)priceNote.hidden=idOk==="quad";
+ document.querySelector(".price-note").hidden=idOk==="quad";
  document.querySelector(".disclaimer").hidden=idOk==="quad";
  document.getElementById("bookingContact").hidden=false;
  updateTotal();
