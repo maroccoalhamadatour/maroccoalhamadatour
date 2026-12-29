@@ -1914,3 +1914,74 @@ html[dir="rtl"] .hamada-detail ul,html[dir="rtl"] .hamada-detail ol{padding-left
 }
 html[dir="rtl"] .pricing-eyebrow{flex-direction:row-reverse}
 html[dir="rtl"] .pricing-cta{direction:rtl}
+
+
+/* DESKTOP-LAYOUT-OPTIMIERUNG – MOBILE ANSICHT BLEIBT UNVERÄNDERT */
+@media (min-width: 901px) {
+  /* Hero: Bildfläche vollständig nutzen und Inhalt sauber ausrichten. */
+  .hero {
+    background-size: cover;
+    background-position: center center;
+    padding-left: clamp(7%, 10vw, 13%);
+    padding-right: clamp(7%, 10vw, 13%);
+  }
+  .hero-shade {
+    background: linear-gradient(90deg, rgba(13,25,20,.84) 0%, rgba(13,25,20,.58) 43%, rgba(13,25,20,.16) 100%);
+  }
+  .hero-content { max-width: 620px; }
+  .hero-copy { max-width: 540px; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.8; }
+
+  /* Intro: Text und Stempel bekommen mehr Raum und eine klare Balance. */
+  .intro {
+    grid-template-columns: minmax(150px,.8fr) minmax(0,2fr) minmax(125px,.55fr);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: center;
+    padding-top: clamp(90px, 8vw, 120px);
+    padding-bottom: clamp(90px, 8vw, 120px);
+  }
+  .intro-main h2 { font-size: clamp(38px, 3.6vw, 54px); line-height: 1.18; }
+  .intro-main p { max-width: 680px; font-size: clamp(15px, 1.05vw, 17px); line-height: 1.85; }
+  .intro-stamp { width: 138px; height: 138px; font-size: 10px; }
+  .intro-stamp b { font-size: 19px; }
+
+  /* Abenteuer-Kacheln: einheitliches 2x2-Raster und identische Bildformate. */
+  .tour-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: 30px;
+    align-items: stretch;
+  }
+  .tour-large, .tour-wide { grid-column: auto; grid-row: auto; }
+  .tour-photo, .tour-large .tour-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    background-size: cover;
+    background-position: center;
+  }
+  .tour-info { min-height: 126px; padding: 20px 2px 24px; align-items: center; }
+  .tour-info h3 { font-size: clamp(21px, 1.65vw, 25px); line-height: 1.3; }
+  .tour-info p { max-width: 520px; font-size: 15px; line-height: 1.75; }
+
+  /* Hamada-Expedition: ausgewogene Spalten und besser lesbare Inhalte. */
+  .hamada-expedition {
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    gap: clamp(34px, 4.5vw, 70px);
+    align-items: start;
+  }
+  .hamada-visual { position: relative; top: auto; }
+  .hamada-visual img { width: 100%; height: auto; }
+  .hamada-content h2 { font-size: clamp(38px, 3.5vw, 52px); line-height: 1.15; }
+  .hamada-subtitle { font-size: 16px; line-height: 1.65; }
+  .hamada-lead, .hamada-start { font-size: 15px; line-height: 1.8; }
+  .hamada-detail { padding: 25px 0; }
+  .hamada-detail h3 { font-size: 24px; }
+  .hamada-detail ul, .hamada-detail ol { font-size: 14px; line-height: 1.8; }
+  .hamada-detail li { margin-bottom: 7px; }
+  .hamada-inclusions { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .hamada-facts { gap: 22px 26px; }
+  .hamada-facts span { font-size: 10px; }
+  .hamada-facts strong { font-size: 14px; line-height: 1.7; }
+  .hamada-closing { font-size: 20px; }
+}
