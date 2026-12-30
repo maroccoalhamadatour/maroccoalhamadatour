@@ -1077,10 +1077,9 @@ background-position:center
 
 /* MOBILE HERO: Video bedeckt das Bannerbild vollständig; Zoom bleibt unverändert. */
 .hero-video{
-object-fit:cover;
-object-position:center top;
-transform:scale(0.90);
-transform-origin:center top
+object-fit:contain;
+object-position:center center;
+transform:none;
 }
 
 /* Mobile: Hero-Titel und Beschreibung ausblenden; Video, Eyebrow und Buttons bleiben sichtbar. */
