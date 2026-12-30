@@ -1074,7 +1074,9 @@ background-size:cover;
 background-position:center
 }
 
-.hero-copy{font-size:13px}
+/* Mobile: Hero-Titel und Beschreibung ausblenden; Video, Eyebrow und Buttons bleiben sichtbar. */
+.hero h1[data-i18n="heroTitle"],
+.hero .hero-copy{display:none}
 
 .hero-actions{
 gap:18px;
