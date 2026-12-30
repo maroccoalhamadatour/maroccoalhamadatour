@@ -1078,7 +1078,7 @@ background-position:center
 .hero-video{
 object-fit:contain;
 object-position:center;
-transform:scale(1.12)
+transform:scale(1.20)
 }
 
 /* Mobile: Hero-Titel und Beschreibung ausblenden; Video, Eyebrow und Buttons bleiben sichtbar. */
