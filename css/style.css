@@ -1074,6 +1074,12 @@ background-size:cover;
 background-position:center
 }
 
+/* MOBILE HERO: Video vollständig zeigen, damit der ganze Schriftzug sichtbar ist. */
+.hero-video{
+object-fit:contain;
+object-position:center
+}
+
 /* Mobile: Hero-Titel und Beschreibung ausblenden; Video, Eyebrow und Buttons bleiben sichtbar. */
 .hero h1[data-i18n="heroTitle"],
 .hero .hero-copy{display:none}
