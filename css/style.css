@@ -1935,3 +1935,10 @@ html[dir="rtl"] .pricing-cta{direction:rtl}
     display: none;
   }
 }
+
+/* MOBILE HERO: Eyebrow auf dem Handy ausblenden */
+@media (max-width: 680px) {
+  .hero-content > .eyebrow {
+    display: none;
+  }
+}
