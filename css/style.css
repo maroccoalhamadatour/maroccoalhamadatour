@@ -1070,6 +1070,7 @@ border-bottom:1px solid var(--line)
 height:630px;
 min-height:560px;
 padding:0 7%;
+background-image:none;
 background-size:cover;
 background-position:center
 }
