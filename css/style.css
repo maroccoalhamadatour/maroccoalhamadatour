@@ -1928,3 +1928,10 @@ html[dir="rtl"] .hamada-detail ul,html[dir="rtl"] .hamada-detail ol{padding-left
 }
 html[dir="rtl"] .pricing-eyebrow{flex-direction:row-reverse}
 html[dir="rtl"] .pricing-cta{direction:rtl}
+
+/* MOBILE HERO: CTA-Buttons auf dem Handy ausblenden */
+@media (max-width: 680px) {
+  .hero-actions {
+    display: none;
+  }
+}
