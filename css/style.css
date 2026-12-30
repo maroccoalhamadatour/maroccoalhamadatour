@@ -1074,9 +1074,9 @@ background-size:cover;
 background-position:center
 }
 
-/* MOBILE HERO: Video oben ausrichten; Zoomstufe bleibt unverändert. */
+/* MOBILE HERO: Video bedeckt das Bannerbild vollständig; Zoom bleibt unverändert. */
 .hero-video{
-object-fit:contain;
+object-fit:cover;
 object-position:center top;
 transform:scale(1.20);
 transform-origin:center top
