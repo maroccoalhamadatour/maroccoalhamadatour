@@ -958,9 +958,6 @@ direction:rtl
 
 @media(max-width:900px){
 
-.hero-desktop-image{display:none}
-.hero-video{display:block}
-
 .nav{gap:14px}
 
 .section-wrap{
@@ -992,6 +989,9 @@ grid-template-columns:1fr 1fr
 /* MOBIL */
 
 @media(max-width:680px){
+
+.hero-desktop-image{display:none}
+.hero-video{display:block}
 
 .topline{
 padding:0 5%;
