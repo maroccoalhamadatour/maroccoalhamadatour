@@ -243,6 +243,9 @@ font-weight:500;
 color:var(--gold)
 }
 
+/* Nur den hervorgehobenen Teil der Hero-Überschrift verkleinern. */
+.hero h1 em{font-size:.72em}
+
 .hero-copy{
 font-size:14px;
 line-height:1.9;
